@@ -1,0 +1,20 @@
+# My Smart Loan Officer: David Gosselin, Loan Officer (Powered by loanDepot)
+
+> David Gosselin is a mortgage loan officer with loanDepot who works under the brand My Smart Loan Officer. He helps homebuyers and homeowners with home purchase loans, refinances, cash-out refinances, FHA, VA, jumbo and first-time homebuyer financing, with plain-language guidance from application to closing.
+
+- Brand: My Smart Loan Officer, Powered by loanDepot
+- Lender: loanDepot.com, LLC (NMLS ID 174457)
+- Loan officer NMLS: #XXXXXXX
+
+## Main pages
+- [Home](https://www.mysmartloanofficer.com/): Overview, loan options, payment estimator and contact
+- [Mortgage FAQ](https://www.mysmartloanofficer.com/faq.html): 19 answers on pre-approval, credit, down payments, PMI, loan programs and refinancing
+- [Guides](https://www.mysmartloanofficer.com/guides/index.html): Index of homebuyer and refinance guides
+
+## Guides
+- [How to Get Pre-Approved for a Mortgage: 7 Steps](https://www.mysmartloanofficer.com/guides/how-to-get-pre-approved-for-a-mortgage.html): To get pre-approved for a mortgage, check your credit, set a budget, gather income and asset documents, choose a lender, complete the application, authorize a credit check, and receive your pre-approval letter. Most buyers can finish in one to three business days once documents are ready.
+- [10 First-Time Homebuyer Mistakes (and How to Avoid Them)](https://www.mysmartloanofficer.com/guides/first-time-homebuyer-mistakes.html): The most common first-time homebuyer mistakes are house hunting before pre-approval, assuming you need 20% down, forgetting closing costs, opening new credit before closing, and skipping the home inspection. Each is avoidable with a plan made before you start touring homes.
+- [6 Signs It's Time to Refinance Your Mortgage](https://www.mysmartloanofficer.com/guides/signs-its-time-to-refinance.html): It may be time to refinance if rates have dropped enough to recover closing costs before you move, your credit has improved, you want to remove mortgage insurance, switch from an ARM to a fixed rate, shorten your term, or tap home equity. Always calculate your break-even point first.
+- [FHA vs. Conventional Loans: 7 Key Differences](https://www.mysmartloanofficer.com/guides/fha-vs-conventional-loans.html): FHA loans allow lower credit scores and 3.5% down but carry mortgage insurance that can last the life of the loan. Conventional loans allow as little as 3% down for qualified buyers, reward higher credit scores, and let you remove PMI once you reach 20% equity. Buyers with strong credit usually save with conventional.
+- [Mortgage Document Checklist: 9 Things You'll Need](https://www.mysmartloanofficer.com/guides/mortgage-documents-checklist.html): Most mortgage applications require a photo ID, 30 days of pay stubs, two years of W-2s or tax returns, two months of bank statements, retirement or investment statements, debt information, rental history, gift letters if applicable, and a signed purchase contract once you have one.
+- [8 VA Loan Benefits Every Veteran Should Know](https://www.mysmartloanofficer.com/guides/va-loan-benefits.html): VA loan benefits include no down payment for eligible borrowers with full entitlement, no monthly mortgage insurance, competitive rates, flexible credit guidelines, limits on certain closing costs, a reusable benefit, assumability, and a funding fee waiver for many veterans with service-connected disabilities.

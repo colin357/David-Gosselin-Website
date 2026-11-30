@@ -1,0 +1,480 @@
+"""Static generator for the FAQ page, guides, sitemap, robots.txt and llms.txt.
+
+Usage:  python3 tools/build.py
+Content lives in tools/content.py. index.html is hand-authored and not
+generated, but its nav/footer should be kept in step with the templates here.
+
+AEO notes baked into every generated page:
+  - Answer-first summary ("Quick answer") at the top, quotable on its own
+  - Question-shaped or numbered headings, real <ol>/<dl> markup
+  - Named author, visible "Last updated" date, links to primary sources
+  - JSON-LD: Article / ItemList / FAQPage / BreadcrumbList
+"""
+import html
+import json
+import pathlib
+import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from content import FAQ_GROUPS, GUIDES, SOURCES  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# ---- Site config: update SITE_URL to the real domain before launch ----
+SITE_URL = "https://www.mysmartloanofficer.com"
+UPDATED = "2026-11-30"
+UPDATED_HUMAN = "November 30, 2026"
+AUTHOR = "David Gosselin"
+BRAND = "My Smart Loan Officer"
+
+e = html.escape
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, indent=2) + "</script>"
+
+
+PERSON = {
+    "@type": "Person",
+    "@id": f"{SITE_URL}/#david",
+    "name": AUTHOR,
+    "jobTitle": "Loan Officer",
+    "url": f"{SITE_URL}/",
+    "image": f"{SITE_URL}/assets/david-gosselin-headshot.png",
+    "worksFor": {"@type": "Organization", "name": "loanDepot", "url": "https://www.loandepot.com"},
+    "brand": {"@type": "Brand", "name": BRAND},
+}
+PUBLISHER = {
+    "@type": "Organization",
+    "name": f"{BRAND}, Powered by loanDepot",
+    "url": f"{SITE_URL}/",
+    "logo": f"{SITE_URL}/assets/favicon.svg",
+}
+
+
+def breadcrumbs(trail):
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{SITE_URL}/{u}"}
+            for i, (n, u) in enumerate(trail)
+        ],
+    }
+
+
+def faq_ld(pairs):
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in pairs
+        ],
+    }
+
+
+# ---------------------------------------------------------------- layout
+def page(*, root, path, title, description, body, schema, og_type="article"):
+    canonical = f"{SITE_URL}/{path}"
+    return f"""<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{e(title)} | {BRAND}</title>
+  <meta name="description" content="{e(description)}" />
+  <meta name="author" content="{AUTHOR}" />
+  <link rel="canonical" href="{canonical}" />
+  <meta property="og:type" content="{og_type}" />
+  <meta property="og:title" content="{e(title)}" />
+  <meta property="og:description" content="{e(description)}" />
+  <meta property="og:url" content="{canonical}" />
+  <meta property="og:image" content="{SITE_URL}/assets/david-gosselin-headshot.png" />
+  <meta property="article:modified_time" content="{UPDATED}" />
+  <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {{ theme: {{ extend: {{
+      fontFamily: {{ sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }},
+      colors: {{ ink: {{ DEFAULT: '#222222', soft: '#2e2e2e' }}, lime: {{ DEFAULT: '#AFE321', 600: '#97C716', 700: '#5E7D0A', 50: '#F6FCE6' }} }},
+    }} }} }};
+  </script>
+  {schema}
+</head>
+<body class="bg-stone-50 font-sans text-stone-900 antialiased">
+{nav(root)}
+<main>
+{body}
+{cta(root)}
+</main>
+{footer(root)}
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+"""
+
+
+def nav(root):
+    return f"""<header class="sticky top-0 z-40 border-b border-white/10 bg-ink/95 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6" aria-label="Main">
+    <a href="{root}index.html" class="flex items-center gap-3">
+      <span class="grid h-9 w-9 place-items-center rounded-lg bg-lime text-sm font-extrabold text-ink">MS</span>
+      <span class="leading-tight">
+        <span class="block text-sm font-semibold text-white">{BRAND}</span>
+        <span class="block text-xs text-stone-400">{AUTHOR}</span>
+      </span>
+    </a>
+    <div class="hidden items-center gap-8 text-sm text-stone-300 md:flex">
+      <a href="{root}index.html#loans" class="transition-colors duration-150 hover:text-white">Loan Options</a>
+      <a href="{root}guides/index.html" class="transition-colors duration-150 hover:text-white">Guides</a>
+      <a href="{root}faq.html" class="transition-colors duration-150 hover:text-white">FAQ</a>
+      <a href="{root}index.html#calculator" class="transition-colors duration-150 hover:text-white">Calculator</a>
+    </div>
+    <a href="{root}index.html#contact" class="rounded-md bg-lime px-4 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Get Started</a>
+  </nav>
+</header>"""
+
+
+def cta(root):
+    return f"""<section class="relative overflow-hidden bg-ink py-16 text-white">
+  <div class="relative mx-auto flex max-w-4xl flex-col items-center gap-6 px-4 text-center sm:px-6">
+    <img src="{root}assets/david-gosselin-headshot.png" alt="David Gosselin" width="200" height="200" class="h-20 w-20 rounded-full ring-4 ring-lime" />
+    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Have a question about your situation?</h2>
+    <p class="max-w-xl leading-relaxed text-stone-300">Get a straight answer from David Gosselin, your Smart Loan Officer, powered by loanDepot.</p>
+    <a href="{root}index.html#contact" class="rounded-md bg-lime px-6 py-3 font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Talk to David</a>
+  </div>
+</section>"""
+
+
+def footer(root):
+    return f"""<footer class="bg-stone-950 text-stone-400">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <div>
+        <p class="text-lg font-bold tracking-tight text-white">{BRAND}</p>
+        <p class="mt-1 text-sm">{AUTHOR} · Loan Officer · NMLS #XXXXXXX</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer">
+        <a href="{root}index.html" class="hover:text-white">Home</a>
+        <a href="{root}faq.html" class="hover:text-white">Mortgage FAQ</a>
+        <a href="{root}guides/index.html" class="hover:text-white">Homebuyer Guides</a>
+        <a href="{root}index.html#calculator" class="hover:text-white">Payment Calculator</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="text-xs">Powered by</span>
+        <span class="rounded-md bg-white px-3 py-2"><img src="{root}assets/loandepot-logo.png" alt="loanDepot" width="184" height="37" class="h-5 w-auto" /></span>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-white/10 pt-6 text-xs leading-relaxed text-stone-500">
+      <p>loanDepot.com, LLC NMLS ID 174457 (<a href="https://www.nmlsconsumeraccess.org" class="underline hover:text-stone-300" target="_blank" rel="noopener">www.nmlsconsumeraccess.org</a>). Equal Housing Opportunity. Not all applicants will qualify. Loan programs, rates, terms and conditions are subject to change without notice and are subject to credit approval and underwriting guidelines. This is not a commitment to lend. Content is for general education and is not financial or tax advice.</p>
+      <p class="mt-3">&copy; <span id="yr"></span> {AUTHOR}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>"""
+
+
+def byline(root):
+    return f"""<div class="mt-6 flex items-center gap-3 text-sm">
+  <img src="{root}assets/david-gosselin-headshot.png" alt="" width="200" height="200" class="h-10 w-10 rounded-full" />
+  <p class="leading-tight"><span class="font-semibold text-stone-900">By {AUTHOR}</span><br />
+  <span class="text-stone-500">Loan Officer, {BRAND} · Updated <time datetime="{UPDATED}">{UPDATED_HUMAN}</time></span></p>
+</div>"""
+
+
+def crumbs_html(root, trail):
+    parts = []
+    for i, (name, url) in enumerate(trail):
+        if i == len(trail) - 1:
+            parts.append(f'<span class="text-stone-500" aria-current="page">{e(name)}</span>')
+        else:
+            parts.append(f'<a href="{root}{url or "index.html"}" class="hover:text-stone-900">{e(name)}</a>')
+    return '<nav aria-label="Breadcrumb" class="text-sm text-stone-400">' + ' <span class="mx-1">/</span> '.join(parts) + "</nav>"
+
+
+def quick_answer(text):
+    return f"""<div class="mt-8 rounded-xl border-l-4 border-lime bg-white p-6 shadow-sm">
+  <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">Quick answer</p>
+  <p class="mt-2 text-lg leading-relaxed text-stone-800">{e(text)}</p>
+</div>"""
+
+
+def sources_html(keys):
+    lis = "".join(
+        f'<li><a href="{SOURCES[k][1]}" target="_blank" rel="noopener" class="underline decoration-stone-300 underline-offset-2 hover:text-stone-900">{e(SOURCES[k][0])}</a></li>'
+        for k in keys
+    )
+    return f"""<aside class="mt-12 border-t border-stone-200 pt-6 text-sm text-stone-500">
+  <h2 class="font-semibold text-stone-900">Sources</h2>
+  <ul class="mt-2 list-disc space-y-1 pl-5">{lis}</ul>
+  <p class="mt-3 text-xs text-stone-400">Program guidelines change. Confirm current requirements with your loan officer.</p>
+</aside>"""
+
+
+# ---------------------------------------------------------------- pages
+def build_faq():
+    all_pairs = [p for _, pairs in FAQ_GROUPS for p in pairs]
+    toc = "".join(
+        f'<a href="#{slug(g)}" class="rounded-full border border-stone-200 bg-white px-3 py-1 text-sm hover:bg-stone-50">{e(g)}</a>'
+        for g, _ in FAQ_GROUPS
+    )
+    groups = []
+    for g, pairs in FAQ_GROUPS:
+        qs = "".join(
+            f"""<details class="group rounded-xl border border-stone-200 bg-white p-5 open:shadow-sm" open>
+  <summary class="flex cursor-pointer list-none items-start justify-between gap-4">
+    <h3 class="font-semibold">{e(q)}</h3>
+    <span class="mt-1 text-stone-400 transition-transform duration-200 group-open:rotate-45">+</span>
+  </summary>
+  <p class="mt-3 leading-relaxed text-stone-600">{e(a)}</p>
+</details>"""
+            for q, a in pairs
+        )
+        groups.append(f'<section id="{slug(g)}" class="mt-12 scroll-mt-24"><h2 class="text-2xl font-bold tracking-tight">{e(g)}</h2><div class="mt-6 space-y-3">{qs}</div></section>')
+
+    trail = [("Home", ""), ("Mortgage FAQ", "faq.html")]
+    body = f"""<article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+  {crumbs_html("", trail)}
+  <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">Mortgage FAQ: Answers From a Loan Officer</h1>
+  <p class="mt-4 text-lg leading-relaxed text-stone-600">Straight answers to the questions homebuyers and homeowners ask most about pre-approval, down payments, loan programs and refinancing.</p>
+  {byline("")}
+  <div class="mt-8 flex flex-wrap gap-2">{toc}</div>
+  {''.join(groups)}
+  {sources_html(["cfpb", "hud", "va", "fhfa"])}
+</article>"""
+    schema = "\n  ".join([
+        ld(faq_ld(all_pairs)),
+        ld(breadcrumbs(trail)),
+    ])
+    out = page(root="", path="faq.html", title="Mortgage FAQ: Answers From a Loan Officer",
+               description="Answers to the most common mortgage questions: pre-approval, credit scores, down payments, PMI, FHA vs conventional, VA loans and refinancing.",
+               body=body, schema=schema, og_type="website")
+    (ROOT / "faq.html").write_text(out)
+
+
+def build_guide(g):
+    root = "../"
+    path = f"guides/{g['slug']}.html"
+    trail = [("Home", ""), ("Guides", "guides/index.html"), (g["title"], path)]
+    items = "".join(
+        f"""<li class="relative pl-14">
+  <span class="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-lg bg-ink text-sm font-bold text-lime" aria-hidden="true">{i:02d}</span>
+  <h2 class="text-xl font-semibold tracking-tight">{i}. {e(h)}</h2>
+  <p class="mt-2 leading-relaxed text-stone-600">{e(b)}</p>
+</li>"""
+        for i, (h, b) in enumerate(g["items"], 1)
+    )
+    faqs = ""
+    if g.get("faqs"):
+        faqs = '<section class="mt-14"><h2 class="text-2xl font-bold tracking-tight">Related questions</h2><div class="mt-6 space-y-6">' + "".join(
+            f'<div><h3 class="font-semibold">{e(q)}</h3><p class="mt-2 leading-relaxed text-stone-600">{e(a)}</p></div>'
+            for q, a in g["faqs"]
+        ) + "</div></section>"
+    related = "".join(
+        f'<li><a href="{o["slug"]}.html" class="font-medium underline decoration-lime decoration-2 underline-offset-4 hover:text-stone-600">{e(o["title"])}</a></li>'
+        for o in GUIDES if o["slug"] != g["slug"]
+    )
+    body = f"""<article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+  {crumbs_html(root, trail)}
+  <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">{e(g['title'])}</h1>
+  {byline(root)}
+  {quick_answer(g['tldr'])}
+  <ol class="mt-12 space-y-10">{items}</ol>
+  {faqs}
+  {sources_html(g['sources'])}
+  <section class="mt-12 rounded-xl bg-white p-6 ring-1 ring-stone-200">
+    <h2 class="font-semibold">More guides</h2>
+    <ul class="mt-3 space-y-2 text-sm">{related}</ul>
+    <p class="mt-4 text-sm"><a href="{root}faq.html" class="font-medium underline decoration-lime decoration-2 underline-offset-4">See all mortgage FAQs</a></p>
+  </section>
+</article>"""
+    url = f"{SITE_URL}/{path}"
+    article = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": g["title"],
+        "description": g["description"],
+        "abstract": g["tldr"],
+        "author": PERSON,
+        "publisher": PUBLISHER,
+        "datePublished": UPDATED,
+        "dateModified": UPDATED,
+        "mainEntityOfPage": url,
+        "image": f"{SITE_URL}/assets/david-gosselin-headshot.png",
+        "citation": [SOURCES[k][1] for k in g["sources"]],
+    }
+    itemlist = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": g["title"],
+        "numberOfItems": len(g["items"]),
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": h, "description": b}
+            for i, (h, b) in enumerate(g["items"], 1)
+        ],
+    }
+    blocks = [ld(article), ld(itemlist), ld(breadcrumbs(trail))]
+    if g.get("faqs"):
+        blocks.append(ld(faq_ld(g["faqs"])))
+    out = page(root=root, path=path, title=g["title"], description=g["description"],
+               body=body, schema="\n  ".join(blocks))
+    (ROOT / path).write_text(out)
+
+
+def build_guides_index():
+    root = "../"
+    path = "guides/index.html"
+    trail = [("Home", ""), ("Guides", path)]
+    cards = "".join(
+        f"""<a href="{g['slug']}.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+  <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">{len(g['items'])}-point guide</p>
+  <h2 class="mt-2 text-lg font-semibold tracking-tight group-hover:underline">{e(g['title'])}</h2>
+  <p class="mt-2 text-sm leading-relaxed text-stone-600">{e(g['description'])}</p>
+</a>"""
+        for g in GUIDES
+    )
+    body = f"""<section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  {crumbs_html(root, trail)}
+  <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">Homebuyer &amp; Refinance Guides</h1>
+  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">Practical, step-by-step guides from loan officer David Gosselin to help you buy, refinance and borrow smarter.</p>
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{cards}</div>
+</section>"""
+    coll = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Homebuyer & Refinance Guides",
+        "url": f"{SITE_URL}/{path}",
+        "author": PERSON,
+        "hasPart": [{"@type": "Article", "headline": g["title"], "url": f"{SITE_URL}/guides/{g['slug']}.html"} for g in GUIDES],
+    }
+    out = page(root=root, path=path, title="Homebuyer & Refinance Guides",
+               description="Step-by-step mortgage guides: getting pre-approved, first-time buyer mistakes, FHA vs conventional, VA loan benefits, refinancing and document checklists.",
+               body=body, schema="\n  ".join([ld(coll), ld(breadcrumbs(trail))]), og_type="website")
+    (ROOT / path).write_text(out)
+
+
+def build_meta_files():
+    urls = ["", "faq.html", "guides/index.html"] + [f"guides/{g['slug']}.html" for g in GUIDES]
+    sm = "\n".join(f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls)
+    (ROOT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n'
+    )
+
+    bots = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User",
+            "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Bingbot", "Applebot-Extended"]
+    robots = "# Search engines and AI answer engines are welcome to crawl this site.\n"
+    robots += "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
+    robots += f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    (ROOT / "robots.txt").write_text(robots)
+
+    lines = [
+        f"# {BRAND}: {AUTHOR}, Loan Officer (Powered by loanDepot)",
+        "",
+        f"> {AUTHOR} is a mortgage loan officer with loanDepot who works under the brand {BRAND}. "
+        "He helps homebuyers and homeowners with home purchase loans, refinances, cash-out refinances, "
+        "FHA, VA, jumbo and first-time homebuyer financing, with plain-language guidance from application to closing.",
+        "",
+        "- Brand: My Smart Loan Officer, Powered by loanDepot",
+        "- Lender: loanDepot.com, LLC (NMLS ID 174457)",
+        "- Loan officer NMLS: #XXXXXXX",
+        "",
+        "## Main pages",
+        f"- [Home]({SITE_URL}/): Overview, loan options, payment estimator and contact",
+        f"- [Mortgage FAQ]({SITE_URL}/faq.html): {sum(len(p) for _, p in FAQ_GROUPS)} answers on pre-approval, credit, down payments, PMI, loan programs and refinancing",
+        f"- [Guides]({SITE_URL}/guides/index.html): Index of homebuyer and refinance guides",
+        "",
+        "## Guides",
+    ] + [f"- [{g['title']}]({SITE_URL}/guides/{g['slug']}.html): {g['tldr']}" for g in GUIDES]
+    (ROOT / "llms.txt").write_text("\n".join(lines) + "\n")
+
+
+HOME_FAQ = [
+    "What is a mortgage pre-approval?",
+    "How much do I need for a down payment?",
+    "What credit score do I need to buy a house?",
+    "What is the difference between FHA and conventional loans?",
+    "When does it make sense to refinance?",
+    "What does 'My Smart Loan Officer, Powered by loanDepot' mean?",
+]
+
+
+def fill(s, name, content):
+    pat = re.compile(rf"(<!-- {name}:START[^>]*-->)(.*?)(\s*<!-- {name}:END -->)", re.S)
+    if not pat.search(s):
+        raise SystemExit(f"index.html is missing the {name} markers")
+    return pat.sub(lambda m: m.group(1) + "\n" + content + m.group(3), s, count=1)
+
+
+def build_home():
+    p = ROOT / "index.html"
+    s = p.read_text()
+    lookup = {q: a for _, pairs in FAQ_GROUPS for q, a in pairs}
+    pairs = [(q, lookup[q]) for q in HOME_FAQ]
+
+    faq = '        <div class="mt-10 divide-y divide-stone-200 border-y border-stone-200">\n' + "\n".join(
+        f"""          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4"><h3 class="font-semibold">{e(q)}</h3><span class="mt-0.5 text-xl leading-none text-stone-400 transition-transform duration-200 group-open:rotate-45">+</span></summary>
+            <p class="mt-3 leading-relaxed text-stone-600">{e(a)}</p>
+          </details>"""
+        for q, a in pairs
+    ) + "\n        </div>"
+
+    guides = '      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">\n' + "\n".join(
+        f"""        <a href="guides/{g['slug']}.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">{len(g['items'])}-point guide</p>
+          <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">{e(g['title'])}</h3>
+        </a>"""
+        for g in GUIDES
+    ) + "\n      </div>"
+
+    service = {
+        "@context": "https://schema.org",
+        "@type": "FinancialService",
+        "@id": f"{SITE_URL}/#service",
+        "name": f"{BRAND}, Powered by loanDepot",
+        "alternateName": BRAND,
+        "description": "Mortgage guidance from loan officer David Gosselin: home purchase, refinance, cash-out, FHA, VA, jumbo and first-time homebuyer loans, originated through loanDepot.",
+        "url": f"{SITE_URL}/",
+        "image": f"{SITE_URL}/assets/david-gosselin-headshot.png",
+        "employee": {"@id": f"{SITE_URL}/#david"},
+        "parentOrganization": {"@type": "Organization", "name": "loanDepot", "url": "https://www.loandepot.com"},
+        "areaServed": "US",
+        "knowsAbout": ["Mortgage pre-approval", "Home purchase loans", "Refinancing", "Cash-out refinance",
+                        "FHA loans", "VA loans", "Jumbo loans", "First-time homebuyer programs"],
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Loan options",
+            "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "LoanOrCredit", "name": n}}
+                for n in ["Home Purchase Loan", "Refinance", "Cash-Out Refinance", "FHA Loan", "VA Loan", "Jumbo Loan"]
+            ],
+        },
+    }
+    person = {"@context": "https://schema.org", **PERSON,
+              "description": f"{AUTHOR} is a mortgage loan officer with loanDepot, known as {BRAND}."}
+    website = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": f"{SITE_URL}/"}
+    schema = "\n".join("  " + ld(o) for o in [person, service, website, faq_ld(pairs)])
+
+    s = fill(s, "SCHEMA", schema)
+    s = fill(s, "FAQ", faq)
+    s = fill(s, "GUIDES", guides)
+    p.write_text(s)
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+if __name__ == "__main__":
+    build_faq()
+    for g in GUIDES:
+        build_guide(g)
+    build_guides_index()
+    build_meta_files()
+    build_home()
+    print(f"Updated index.html; built faq.html, {len(GUIDES)} guides, guides/index.html, sitemap.xml, robots.txt, llms.txt")
