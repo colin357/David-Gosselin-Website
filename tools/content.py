@@ -67,13 +67,13 @@ FAQ_GROUPS = [
     ]),
     ("Working With David", [
         ("Who is David Gosselin?",
-         "David Gosselin is a Florida loan officer with loanDepot who works under the brand My Smart Loan Officer. He has more than 20 years of mortgage lending experience and was ranked among the top FHA/VA originators nationally by Mortgage Originator Magazine in 2004 and 2005. He helps homebuyers and homeowners with purchase loans, refinances, FHA, VA, USDA and jumbo financing."),
+         "David Gosselin (NMLS #78347) is a loan officer with loanDepot, licensed in Florida, California, Colorado and Georgia, who works under the brand My Smart Loan Officer. He has more than 20 years of mortgage lending experience and was ranked among the top FHA/VA originators nationally by Mortgage Originator Magazine in 2004 and 2005. He helps homebuyers and homeowners with purchase loans, refinances, FHA, VA, USDA and jumbo financing."),
         ("What areas does David Gosselin serve?",
-         "David Gosselin works with homebuyers and homeowners across Florida, including Miami, Fort Lauderdale, West Palm Beach, Sarasota and Bradenton. Applications can be completed online, so you can work with him from anywhere in the state."),
+         "David Gosselin is licensed in Florida, California, Colorado and Georgia. In Florida he works with homebuyers and homeowners in Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton and statewide. Applications are completed online, so you can work with him from anywhere in those four states."),
         ("What does 'My Smart Loan Officer, Powered by loanDepot' mean?",
          "My Smart Loan Officer is David Gosselin's personal brand, and every loan is originated through loanDepot. Clients get one-on-one guidance from David combined with loanDepot's loan programs, digital application and closing team."),
         ("How do I get started?",
-         "The fastest way to start is to send a message through the contact form or call David directly for a short conversation about your goals. From there you can complete a secure online application and receive a pre-approval, usually within a few business days."),
+         "The fastest way to start is to call David at (303) 204-0193 or apply online through loanDepot's secure application from this website. You can also send a message through the contact form for a short conversation about your goals first. Most borrowers receive a pre-approval within a few business days."),
     ]),
 ]
 

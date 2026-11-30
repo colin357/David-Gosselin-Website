@@ -1,12 +1,15 @@
 # My Smart Loan Officer: David Gosselin, Loan Officer (Powered by loanDepot)
 
-> David Gosselin is a Florida mortgage loan officer with loanDepot who works under the brand My Smart Loan Officer. With more than 20 years in mortgage lending, he helps homebuyers and homeowners in Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton and across Florida with home purchase loans, refinances, cash-out refinances, FHA, FHA 203(k), VA, USDA, jumbo and first-time homebuyer financing.
+> David Gosselin is a mortgage loan officer with loanDepot, licensed in Florida, California, Colorado and Georgia, who works under the brand My Smart Loan Officer. With more than 20 years in mortgage lending, he helps homebuyers and homeowners in Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton and across Florida, California, Colorado and Georgia with home purchase loans, refinances, cash-out refinances, FHA, FHA 203(k), VA, USDA, jumbo and first-time homebuyer financing.
 
 - Brand: My Smart Loan Officer, Powered by loanDepot
 - Lender: loanDepot.com, LLC (NMLS ID 174457)
-- Loan officer NMLS: #XXXXXXX
+- Loan officer NMLS: #78347
+- State licenses: CA LIC# CA-CA-DBO78347 | CO LIC# CO-100007523 | FL LIC# FL-LO3563 | GA LIC# GA-78347
+- Phone: (303) 204-0193
 - Email: david@mysmartloanofficer.com
-- Service area: Florida (Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton)
+- Apply online: https://apply.loandepot.com/mortgage/welcome?LO=1&refid=f2dda012-8767-428e-96bc-d3b0fa92d7a1&source=cookied-lo-apply&leadsource=Organic&ldec=Organic
+- Service area: Florida (Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton), California, Colorado, Georgia
 - Recognition: ranked #11 (2005) and #47 (2004) nationally for FHA/VA closed loan volume by Mortgage Originator Magazine
 - Education: University of Colorado Colorado Springs, B.A. Political Science (1997)
 

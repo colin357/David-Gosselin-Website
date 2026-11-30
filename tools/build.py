@@ -27,6 +27,10 @@ UPDATED = "2026-11-30"
 UPDATED_HUMAN = "November 30, 2026"
 AUTHOR = "David Gosselin"
 BRAND = "My Smart Loan Officer"
+PHONE = "(303) 204-0193"
+LICENSES = "CA LIC# CA-CA-DBO78347 | CO LIC# CO-100007523 | FL LIC# FL-LO3563 | GA LIC# GA-78347"
+PHONE_TEL = "+13032040193"
+APPLY_URL = "https://apply.loandepot.com/mortgage/welcome?LO=1&refid=f2dda012-8767-428e-96bc-d3b0fa92d7a1&source=cookied-lo-apply&leadsource=Organic&ldec=Organic"
 
 e = html.escape
 
@@ -45,13 +49,15 @@ PERSON = {
     "worksFor": {"@type": "Organization", "name": "loanDepot", "url": "https://www.loandepot.com"},
     "brand": {"@type": "Brand", "name": BRAND},
     "email": "mailto:david@mysmartloanofficer.com",
+    "telephone": "+1-303-204-0193",
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Colorado Colorado Springs"},
     "birthPlace": {"@type": "Place", "name": "Miami, Florida"},
     "award": [
         "Ranked #11 nationally for FHA/VA closed loan volume, Mortgage Originator Magazine (2005)",
         "Ranked #47 nationally for FHA/VA closed loan volume, Mortgage Originator Magazine (2004)",
     ],
-    "areaServed": {"@type": "State", "name": "Florida"},
+    "areaServed": [{"@type": "State", "name": n} for n in ["Florida", "California", "Colorado", "Georgia"]],
+    "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "78347"},
 }
 AREAS = ["Florida", "Miami", "Fort Lauderdale", "West Palm Beach", "Sarasota", "Bradenton"]
 PUBLISHER = {
@@ -144,7 +150,7 @@ def nav(root):
       <a href="{root}faq.html" class="transition-colors duration-150 hover:text-white">FAQ</a>
       <a href="{root}index.html#calculator" class="transition-colors duration-150 hover:text-white">Calculator</a>
     </div>
-    <a href="{root}index.html#contact" class="rounded-md bg-lime px-4 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Get Started</a>
+    <a href="{e(APPLY_URL)}" target="_blank" rel="noopener" class="rounded-md bg-lime px-4 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Apply Now</a>
   </nav>
 </header>"""
 
@@ -155,7 +161,10 @@ def cta(root):
     <img src="{root}assets/david-gosselin-headshot.png" alt="David Gosselin" width="200" height="200" class="h-20 w-20 rounded-full ring-4 ring-lime" />
     <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Have a question about your situation?</h2>
     <p class="max-w-xl leading-relaxed text-stone-300">Get a straight answer from David Gosselin, your Smart Loan Officer, powered by loanDepot.</p>
-    <a href="{root}index.html#contact" class="rounded-md bg-lime px-6 py-3 font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Talk to David</a>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a href="{e(APPLY_URL)}" target="_blank" rel="noopener" class="rounded-md bg-lime px-6 py-3 font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Apply Now</a>
+      <a href="tel:{PHONE_TEL}" class="rounded-md border border-white/20 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-white/10">Call {PHONE}</a>
+    </div>
   </div>
 </section>"""
 
@@ -166,7 +175,8 @@ def footer(root):
     <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
       <div>
         <p class="text-lg font-bold tracking-tight text-white">{BRAND}</p>
-        <p class="mt-1 text-sm">{AUTHOR} · Loan Officer · NMLS #XXXXXXX</p>
+        <p class="mt-1 text-sm">{AUTHOR} · Loan Officer · NMLS #78347</p>
+        <p class="mt-1 text-sm"><a href="tel:{PHONE_TEL}" class="hover:text-white">{PHONE}</a> · <a href="mailto:david@mysmartloanofficer.com" class="hover:text-white">david@mysmartloanofficer.com</a></p>
       </div>
       <nav class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer">
         <a href="{root}index.html" class="hover:text-white">Home</a>
@@ -180,6 +190,7 @@ def footer(root):
       </div>
     </div>
     <div class="mt-10 border-t border-white/10 pt-6 text-xs leading-relaxed text-stone-500">
+      <p class="mb-3 text-stone-400">{AUTHOR} NMLS #78347 · {LICENSES}</p>
       <p>loanDepot.com, LLC NMLS ID 174457 (<a href="https://www.nmlsconsumeraccess.org" class="underline hover:text-stone-300" target="_blank" rel="noopener">www.nmlsconsumeraccess.org</a>). Equal Housing Opportunity. Not all applicants will qualify. Loan programs, rates, terms and conditions are subject to change without notice and are subject to credit approval and underwriting guidelines. This is not a commitment to lend. Content is for general education and is not financial or tax advice.</p>
       <p class="mt-3">&copy; <span id="yr"></span> {AUTHOR}. All rights reserved.</p>
     </div>
@@ -384,16 +395,19 @@ def build_meta_files():
     lines = [
         f"# {BRAND}: {AUTHOR}, Loan Officer (Powered by loanDepot)",
         "",
-        f"> {AUTHOR} is a Florida mortgage loan officer with loanDepot who works under the brand {BRAND}. "
+        f"> {AUTHOR} is a mortgage loan officer with loanDepot, licensed in Florida, California, Colorado and Georgia, who works under the brand {BRAND}. "
         "With more than 20 years in mortgage lending, he helps homebuyers and homeowners in Miami, Fort Lauderdale, "
-        "West Palm Beach, Sarasota, Bradenton and across Florida with home purchase loans, refinances, cash-out refinances, "
+         "West Palm Beach, Sarasota, Bradenton and across Florida, California, Colorado and Georgia with home purchase loans, refinances, cash-out refinances, "
         "FHA, FHA 203(k), VA, USDA, jumbo and first-time homebuyer financing.",
         "",
         "- Brand: My Smart Loan Officer, Powered by loanDepot",
         "- Lender: loanDepot.com, LLC (NMLS ID 174457)",
-        "- Loan officer NMLS: #XXXXXXX",
+        "- Loan officer NMLS: #78347",
+        f"- State licenses: {LICENSES}",
+        f"- Phone: {PHONE}",
         "- Email: david@mysmartloanofficer.com",
-        "- Service area: Florida (Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton)",
+        f"- Apply online: {APPLY_URL}",
+        "- Service area: Florida (Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton), California, Colorado, Georgia",
         "- Recognition: ranked #11 (2005) and #47 (2004) nationally for FHA/VA closed loan volume by Mortgage Originator Magazine",
         "- Education: University of Colorado Colorado Springs, B.A. Political Science (1997)",
         "",
@@ -452,13 +466,15 @@ def build_home():
         "@id": f"{SITE_URL}/#service",
         "name": f"{BRAND}, Powered by loanDepot",
         "alternateName": BRAND,
-        "description": "Florida mortgage guidance from loan officer David Gosselin: home purchase, refinance, cash-out, FHA, FHA 203(k), VA, USDA, jumbo and first-time homebuyer loans, originated through loanDepot.",
+        "description": "Mortgage guidance in Florida, California, Colorado and Georgia from loan officer David Gosselin (NMLS #78347): home purchase, refinance, cash-out, FHA, FHA 203(k), VA, USDA, jumbo and first-time homebuyer loans, originated through loanDepot.",
         "url": f"{SITE_URL}/",
         "image": f"{SITE_URL}/assets/david-gosselin-headshot.png",
         "employee": {"@id": f"{SITE_URL}/#david"},
         "parentOrganization": {"@type": "Organization", "name": "loanDepot", "url": "https://www.loandepot.com"},
         "email": "david@mysmartloanofficer.com",
-        "areaServed": [{"@type": "State", "name": "Florida"}] + [{"@type": "City", "name": f"{c}, FL"} for c in AREAS[1:]],
+        "telephone": "+1-303-204-0193",
+        "potentialAction": {"@type": "ApplyAction", "name": "Apply for a mortgage", "target": APPLY_URL},
+        "areaServed": [{"@type": "State", "name": n} for n in ["Florida", "California", "Colorado", "Georgia"]] + [{"@type": "City", "name": f"{c}, FL"} for c in AREAS[1:]],
         "knowsAbout": ["Mortgage pre-approval", "Home purchase loans", "Refinancing", "Cash-out refinance",
                         "FHA loans", "FHA 203(k) renovation loans", "VA loans", "USDA loans",
                         "Jumbo loans", "First-time homebuyer programs"],
@@ -472,7 +488,7 @@ def build_home():
         },
     }
     person = {"@context": "https://schema.org", **PERSON,
-              "description": f"{AUTHOR} is a Florida mortgage loan officer with loanDepot, known as {BRAND}, with more than 20 years of lending experience."}
+              "description": f"{AUTHOR} is a mortgage loan officer with loanDepot licensed in Florida, California, Colorado and Georgia, known as {BRAND}, with more than 20 years of lending experience."}
     website = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": f"{SITE_URL}/"}
     schema = "\n".join("  " + ld(o) for o in [person, service, website, faq_ld(pairs)])
 
