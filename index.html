@@ -230,9 +230,19 @@
     <section class="relative overflow-hidden bg-ink text-white">
       <div class="grain absolute inset-0"></div>
       <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-lime/10 blur-3xl"></div>
-      <div class="relative mx-auto grid max-w-6xl gap-4 px-4 pt-16 sm:px-6 md:grid-cols-5 md:gap-8 md:pt-20">
-        <div class="md:col-span-3 md:pb-20">
-          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-stone-300">
+      <div class="relative mx-auto grid max-w-6xl gap-4 px-4 py-12 sm:px-6 md:grid-cols-12 md:gap-8 md:pb-0 md:pt-20">
+        <div class="md:col-span-7 md:pb-20">
+          <!-- Mobile only: compact headshot + name (large cutout is desktop only) -->
+          <div class="mb-8 flex items-center gap-4 md:hidden">
+            <span class="relative block h-20 w-20 flex-none overflow-hidden rounded-full bg-lime/20 ring-2 ring-lime">
+              <img src="assets/david-gosselin-headshot.png" alt="" width="200" height="200" class="absolute inset-x-0 bottom-0 w-full" />
+            </span>
+            <span class="leading-tight">
+              <span class="block text-lg font-bold tracking-tight">David Gosselin</span>
+              <span class="block text-sm text-stone-400">Loan Officer · NMLS #XXXXXXX</span>
+            </span>
+          </div>
+          <p class="mb-6 hidden items-center md:inline-flex gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-stone-300">
             <span class="h-1.5 w-1.5 rounded-full bg-lime"></span>
             My Smart Loan Officer · Powered by loanDepot
           </p>
@@ -258,10 +268,10 @@
         </div>
 
         <!-- Headshot: transparent cutout sitting on the hero's bottom edge -->
-        <div class="relative flex items-end justify-center md:col-span-2 md:justify-end">
-          <div class="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-lime/25 blur-3xl md:left-auto md:right-6 md:h-80 md:w-80 md:translate-x-0"></div>
+        <div class="relative hidden items-end justify-end md:col-span-5 md:flex">
+          <div class="absolute bottom-0 right-6 h-80 w-80 rounded-full bg-lime/25 blur-3xl lg:h-96 lg:w-96"></div>
           <img src="assets/david-gosselin-headshot.png" alt="David Gosselin, loan officer, My Smart Loan Officer powered by loanDepot" width="200" height="200"
-               class="relative block w-64 sm:w-72 md:w-full md:max-w-[22rem]" />
+               class="relative block w-full max-w-[29rem]" />
         </div>
       </div>
     </section>
