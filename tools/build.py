@@ -28,6 +28,7 @@ UPDATED_HUMAN = "November 30, 2026"
 AUTHOR = "David Gosselin"
 BRAND = "My Smart Loan Officer"
 PHONE = "(303) 204-0193"
+ADDRESS = "800 Ponce de Leon Dr, Fort Lauderdale, FL 33316"
 LICENSES = "CA LIC# CA-CA-DBO78347 | CO LIC# CO-100007523 | FL LIC# FL-LO3563 | GA LIC# GA-78347"
 PHONE_TEL = "+13032040193"
 APPLY_URL = "https://apply.loandepot.com/mortgage/welcome?LO=1&refid=f2dda012-8767-428e-96bc-d3b0fa92d7a1&source=cookied-lo-apply&leadsource=Organic&ldec=Organic"
@@ -177,6 +178,7 @@ def footer(root):
         <p class="text-lg font-bold tracking-tight text-white">{BRAND}</p>
         <p class="mt-1 text-sm">{AUTHOR} · Loan Officer · NMLS #78347</p>
         <p class="mt-1 text-sm"><a href="tel:{PHONE_TEL}" class="hover:text-white">{PHONE}</a> · <a href="mailto:david@mysmartloanofficer.com" class="hover:text-white">david@mysmartloanofficer.com</a></p>
+        <p class="mt-1 text-sm">{ADDRESS}</p>
       </div>
       <nav class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer">
         <a href="{root}index.html" class="hover:text-white">Home</a>
@@ -405,6 +407,7 @@ def build_meta_files():
         "- Loan officer NMLS: #78347",
         f"- State licenses: {LICENSES}",
         f"- Phone: {PHONE}",
+        f"- Office: {ADDRESS}",
         "- Email: david@mysmartloanofficer.com",
         f"- Apply online: {APPLY_URL}",
         "- Service area: Florida (Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton), California, Colorado, Georgia",
@@ -473,6 +476,8 @@ def build_home():
         "parentOrganization": {"@type": "Organization", "name": "loanDepot", "url": "https://www.loandepot.com"},
         "email": "david@mysmartloanofficer.com",
         "telephone": "+1-303-204-0193",
+        "address": {"@type": "PostalAddress", "streetAddress": "800 Ponce de Leon Dr", "addressLocality": "Fort Lauderdale",
+                    "addressRegion": "FL", "postalCode": "33316", "addressCountry": "US"},
         "potentialAction": {"@type": "ApplyAction", "name": "Apply for a mortgage", "target": APPLY_URL},
         "areaServed": [{"@type": "State", "name": n} for n in ["Florida", "California", "Colorado", "Georgia"]] + [{"@type": "City", "name": f"{c}, FL"} for c in AREAS[1:]],
         "knowsAbout": ["Mortgage pre-approval", "Home purchase loans", "Refinancing", "Cash-out refinance",
