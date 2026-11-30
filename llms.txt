@@ -1,14 +1,18 @@
 # My Smart Loan Officer: David Gosselin, Loan Officer (Powered by loanDepot)
 
-> David Gosselin is a mortgage loan officer with loanDepot who works under the brand My Smart Loan Officer. He helps homebuyers and homeowners with home purchase loans, refinances, cash-out refinances, FHA, VA, jumbo and first-time homebuyer financing, with plain-language guidance from application to closing.
+> David Gosselin is a Florida mortgage loan officer with loanDepot who works under the brand My Smart Loan Officer. With more than 20 years in mortgage lending, he helps homebuyers and homeowners in Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton and across Florida with home purchase loans, refinances, cash-out refinances, FHA, FHA 203(k), VA, USDA, jumbo and first-time homebuyer financing.
 
 - Brand: My Smart Loan Officer, Powered by loanDepot
 - Lender: loanDepot.com, LLC (NMLS ID 174457)
 - Loan officer NMLS: #XXXXXXX
+- Email: david@mysmartloanofficer.com
+- Service area: Florida (Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton)
+- Recognition: ranked #11 (2005) and #47 (2004) nationally for FHA/VA closed loan volume by Mortgage Originator Magazine
+- Education: University of Colorado Colorado Springs, B.A. Political Science (1997)
 
 ## Main pages
 - [Home](https://www.mysmartloanofficer.com/): Overview, loan options, payment estimator and contact
-- [Mortgage FAQ](https://www.mysmartloanofficer.com/faq.html): 19 answers on pre-approval, credit, down payments, PMI, loan programs and refinancing
+- [Mortgage FAQ](https://www.mysmartloanofficer.com/faq.html): 22 answers on pre-approval, credit, down payments, PMI, loan programs and refinancing
 - [Guides](https://www.mysmartloanofficer.com/guides/index.html): Index of homebuyer and refinance guides
 
 ## Guides

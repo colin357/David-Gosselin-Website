@@ -44,7 +44,16 @@ PERSON = {
     "image": f"{SITE_URL}/assets/david-gosselin-headshot.png",
     "worksFor": {"@type": "Organization", "name": "loanDepot", "url": "https://www.loandepot.com"},
     "brand": {"@type": "Brand", "name": BRAND},
+    "email": "mailto:david@mysmartloanofficer.com",
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Colorado Colorado Springs"},
+    "birthPlace": {"@type": "Place", "name": "Miami, Florida"},
+    "award": [
+        "Ranked #11 nationally for FHA/VA closed loan volume, Mortgage Originator Magazine (2005)",
+        "Ranked #47 nationally for FHA/VA closed loan volume, Mortgage Originator Magazine (2004)",
+    ],
+    "areaServed": {"@type": "State", "name": "Florida"},
 }
+AREAS = ["Florida", "Miami", "Fort Lauderdale", "West Palm Beach", "Sarasota", "Bradenton"]
 PUBLISHER = {
     "@type": "Organization",
     "name": f"{BRAND}, Powered by loanDepot",
@@ -244,7 +253,7 @@ def build_faq():
   {byline("")}
   <div class="mt-8 flex flex-wrap gap-2">{toc}</div>
   {''.join(groups)}
-  {sources_html(["cfpb", "hud", "va", "fhfa"])}
+  {sources_html(["cfpb", "hud", "va", "usda", "fhfa"])}
 </article>"""
     schema = "\n  ".join([
         ld(faq_ld(all_pairs)),
@@ -375,13 +384,18 @@ def build_meta_files():
     lines = [
         f"# {BRAND}: {AUTHOR}, Loan Officer (Powered by loanDepot)",
         "",
-        f"> {AUTHOR} is a mortgage loan officer with loanDepot who works under the brand {BRAND}. "
-        "He helps homebuyers and homeowners with home purchase loans, refinances, cash-out refinances, "
-        "FHA, VA, jumbo and first-time homebuyer financing, with plain-language guidance from application to closing.",
+        f"> {AUTHOR} is a Florida mortgage loan officer with loanDepot who works under the brand {BRAND}. "
+        "With more than 20 years in mortgage lending, he helps homebuyers and homeowners in Miami, Fort Lauderdale, "
+        "West Palm Beach, Sarasota, Bradenton and across Florida with home purchase loans, refinances, cash-out refinances, "
+        "FHA, FHA 203(k), VA, USDA, jumbo and first-time homebuyer financing.",
         "",
         "- Brand: My Smart Loan Officer, Powered by loanDepot",
         "- Lender: loanDepot.com, LLC (NMLS ID 174457)",
         "- Loan officer NMLS: #XXXXXXX",
+        "- Email: david@mysmartloanofficer.com",
+        "- Service area: Florida (Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton)",
+        "- Recognition: ranked #11 (2005) and #47 (2004) nationally for FHA/VA closed loan volume by Mortgage Originator Magazine",
+        "- Education: University of Colorado Colorado Springs, B.A. Political Science (1997)",
         "",
         "## Main pages",
         f"- [Home]({SITE_URL}/): Overview, loan options, payment estimator and contact",
@@ -438,25 +452,27 @@ def build_home():
         "@id": f"{SITE_URL}/#service",
         "name": f"{BRAND}, Powered by loanDepot",
         "alternateName": BRAND,
-        "description": "Mortgage guidance from loan officer David Gosselin: home purchase, refinance, cash-out, FHA, VA, jumbo and first-time homebuyer loans, originated through loanDepot.",
+        "description": "Florida mortgage guidance from loan officer David Gosselin: home purchase, refinance, cash-out, FHA, FHA 203(k), VA, USDA, jumbo and first-time homebuyer loans, originated through loanDepot.",
         "url": f"{SITE_URL}/",
         "image": f"{SITE_URL}/assets/david-gosselin-headshot.png",
         "employee": {"@id": f"{SITE_URL}/#david"},
         "parentOrganization": {"@type": "Organization", "name": "loanDepot", "url": "https://www.loandepot.com"},
-        "areaServed": "US",
+        "email": "david@mysmartloanofficer.com",
+        "areaServed": [{"@type": "State", "name": "Florida"}] + [{"@type": "City", "name": f"{c}, FL"} for c in AREAS[1:]],
         "knowsAbout": ["Mortgage pre-approval", "Home purchase loans", "Refinancing", "Cash-out refinance",
-                        "FHA loans", "VA loans", "Jumbo loans", "First-time homebuyer programs"],
+                        "FHA loans", "FHA 203(k) renovation loans", "VA loans", "USDA loans",
+                        "Jumbo loans", "First-time homebuyer programs"],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Loan options",
             "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "LoanOrCredit", "name": n}}
-                for n in ["Home Purchase Loan", "Refinance", "Cash-Out Refinance", "FHA Loan", "VA Loan", "Jumbo Loan"]
+                for n in ["Home Purchase Loan", "Refinance", "Cash-Out Refinance", "FHA Loan", "FHA 203(k) Loan", "VA Loan", "USDA Loan", "Jumbo Loan"]
             ],
         },
     }
     person = {"@context": "https://schema.org", **PERSON,
-              "description": f"{AUTHOR} is a mortgage loan officer with loanDepot, known as {BRAND}."}
+              "description": f"{AUTHOR} is a Florida mortgage loan officer with loanDepot, known as {BRAND}, with more than 20 years of lending experience."}
     website = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": f"{SITE_URL}/"}
     schema = "\n".join("  " + ld(o) for o in [person, service, website, faq_ld(pairs)])
 

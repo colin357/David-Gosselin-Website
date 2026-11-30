@@ -23,6 +23,7 @@ The homepage FAQ, guide cards and JSON-LD schema are filled in from the same con
 
 ## Before launch
 
-- Set `SITE_URL` in `tools/build.py` **and** the `canonical` / `og:url` tags in `index.html` to the real domain, then rebuild.
-- Replace `NMLS #XXXXXXX`, phone and email placeholders.
+- `SITE_URL` is set to David's existing domain, mysmartloanofficer.com. If the site launches elsewhere, update it in `tools/build.py` and the `canonical` / `og:url` tags in `index.html`, then rebuild.
+- Replace `NMLS #XXXXXXX` and the phone placeholder. The old site listed two numbers (303-204-0193 and 954-306-8691), so confirm which is current.
+- Point the old site's URLs (e.g. `/about-us/`, `/loan-programs/`, `/contact-us/`) at the new pages with 301 redirects so existing search rankings carry over.
 - Have loanDepot compliance review disclaimers and educational content.
