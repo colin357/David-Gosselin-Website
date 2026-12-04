@@ -64,8 +64,26 @@ _ASK = {
     "jumbo-loan": "a jumbo loan",
     "foreign-national-mortgage": "a foreign national mortgage",
 }
+# On-page headline (short) and the one-line benefit under it. The longer,
+# keyword-rich "title" in the program data is still used for <title> and schema.
+_HEAD = {
+    "conventional-home-purchase-loan": ("Conventional Loans", "Buy with as little as 3% down, and drop mortgage insurance once you reach 20% equity."),
+    "first-time-homebuyer-loans": ("First-Time Homebuyer Loans", "Your first home with 0% to 3.5% down, and a clear path from pre-approval to keys."),
+    "accesszero-fha-down-payment-assistance": ("AccessZero Down Payment Assistance", "An FHA loan with 3.5% or 5% of the price covered for your down payment."),
+    "fha-temporary-buydown": ("FHA 2-1 Buydown", "Lower payments for your first one to three years, paid for by the seller."),
+    "fha-loan": ("FHA Loans", "Buy with 3.5% down and more flexible credit guidelines than most loans."),
+    "va-loan": ("VA Loans", "$0 down and no monthly mortgage insurance for those who served."),
+    "usda-loan": ("USDA Loans", "$0 down for homes in eligible rural and suburban areas."),
+    "fha-203k-renovation-loan": ("FHA 203(k) Renovation Loans", "Buy or refinance a home and finance the renovation in one loan."),
+    "fha-manufactured-home-loan": ("FHA Manufactured Home Loans", "FHA financing for manufactured homes on a permanent foundation."),
+    "mortgage-refinance": ("Refinancing", "Lower your rate, shorten your term or turn your equity into cash."),
+    "heloc": ("HELOC", "Tap up to $1 million in equity and keep your low first-mortgage rate."),
+    "jumbo-loan": ("Jumbo Loans", "Financing for homes above the $855,400 conforming loan limit."),
+    "foreign-national-mortgage": ("Foreign National Mortgages", "Financing for U.S. vacation and investment homes when you live abroad."),
+}
 for _p in PROGRAMS:
     _p["ask"] = _ASK[_p["slug"]]
+    _p["h1"], _p["tagline"] = _HEAD[_p["slug"]]
 
 SOURCES = {**SOURCES, **PROGRAM_SOURCES, **CORE_SOURCES}
 
@@ -532,7 +550,9 @@ def build_program(pg):
     {crumbs_html(root, trail)}
     <div class="mt-6 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-7">
-        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-tight">{e(pg['title'])}</h1>
+        <p class="text-sm font-semibold uppercase tracking-wider text-lime-700">{e(pg['group'])}</p>
+        <h1 class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">{e(pg['h1'])}</h1>
+        <p class="mt-3 text-lg leading-relaxed text-stone-600 sm:text-xl">{e(pg['tagline'])}</p>
         <div class="mt-5 rounded-xl border-l-4 border-lime bg-stone-50 p-5">
           <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">Quick answer</p>
           <p class="mt-2 leading-relaxed text-stone-800">{e(pg['tldr'])}</p>
