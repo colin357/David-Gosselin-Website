@@ -208,3 +208,22 @@ GUIDES = [
         "sources": ["va"],
     },
 ]
+
+
+# --------------------------------------------------------------------------
+# Google reviews
+# --------------------------------------------------------------------------
+# The floating badge shows the rating and links to David's review page.
+# Update rating and count from David's Google Business Profile.
+# count = None shows "Google reviews" instead of a number.
+GOOGLE_REVIEWS = {
+    "rating": "5.0",
+    "count": None,
+    "review_url": "https://g.page/r/Cc89qCmnGuPZEBM/review",
+    "profile_url": "https://www.google.com/maps?cid=15700422031204433359",
+}
+
+# Real reviews only, copied word for word from Google (light trimming with
+# "..." is fine). The homepage reviews section is hidden while this is empty.
+# Format: {"name": "Maria G.", "stars": 5, "date": "March 2026", "text": "..."}
+REVIEWS = []
