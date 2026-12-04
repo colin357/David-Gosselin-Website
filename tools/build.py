@@ -18,9 +18,56 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from content import FAQ_GROUPS, GUIDES, SOURCES  # noqa: E402
-from programs import PROGRAMS, PROGRAM_SOURCES  # noqa: E402
+from programs import PROGRAMS as SPECIALTY_PROGRAMS, PROGRAM_SOURCES  # noqa: E402
+from programs_core import CORE_PROGRAMS, CORE_SOURCES  # noqa: E402
 
-SOURCES = {**SOURCES, **PROGRAM_SOURCES}
+# Homepage loan panels, in display order: (group, [(slug, one-line blurb)]).
+# Every program page appears here, and this order drives loans/index.html.
+HOME_ROWS = [
+    ("Buying a home", [
+        ("conventional-home-purchase-loan", "Conventional financing with flexible down payment options."),
+        ("first-time-homebuyer-loans", "Low down payment programs and a step-by-step walkthrough."),
+        ("accesszero-fha-down-payment-assistance", "FHA loan plus 3.5% or 5% down payment assistance."),
+        ("fha-temporary-buydown", "Seller-paid lower payments for your first years."),
+    ]),
+    ("Government-backed", [
+        ("fha-loan", "3.5% down and more flexible credit guidelines."),
+        ("va-loan", "Often no down payment for eligible veterans and service members."),
+        ("usda-loan", "Zero down in qualifying rural and suburban areas."),
+        ("fha-203k-renovation-loan", "Buy or refinance and finance repairs in one loan."),
+        ("fha-manufactured-home-loan", "FHA financing for HUD Code homes on a permanent foundation."),
+    ]),
+    ("Refinance & specialty", [
+        ("mortgage-refinance", "Lower your rate, shorten your term or cash out."),
+        ("heloc", "A line of credit up to $1 million that keeps your first mortgage."),
+        ("jumbo-loan", "Financing above conforming limits for higher-priced homes."),
+        ("foreign-national-mortgage", "U.S. property financing for international buyers."),
+    ]),
+]
+_by_slug = {p["slug"]: p for p in CORE_PROGRAMS + SPECIALTY_PROGRAMS}
+PROGRAMS = [_by_slug[s] for _, rows in HOME_ROWS for s, _ in rows]
+assert len(PROGRAMS) == len(_by_slug), "every program must be listed in HOME_ROWS"
+
+# How each program reads mid-sentence: "Is ___ right for you?"
+_ASK = {
+    "conventional-home-purchase-loan": "a conventional loan",
+    "first-time-homebuyer-loans": "a first-time buyer program",
+    "accesszero-fha-down-payment-assistance": "AccessZero",
+    "fha-temporary-buydown": "an FHA buydown",
+    "fha-loan": "an FHA loan",
+    "va-loan": "a VA loan",
+    "usda-loan": "a USDA loan",
+    "fha-203k-renovation-loan": "an FHA 203(k) loan",
+    "fha-manufactured-home-loan": "an FHA manufactured home loan",
+    "mortgage-refinance": "refinancing",
+    "heloc": "a HELOC",
+    "jumbo-loan": "a jumbo loan",
+    "foreign-national-mortgage": "a foreign national mortgage",
+}
+for _p in PROGRAMS:
+    _p["ask"] = _ASK[_p["slug"]]
+
+SOURCES = {**SOURCES, **PROGRAM_SOURCES, **CORE_SOURCES}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -409,11 +456,11 @@ PROGRAM_BY_SLUG = {p["slug"]: p for p in PROGRAMS}
 
 
 def table_html(t):
-    head = "".join(f'<th scope="col" class="px-4 py-3 text-left font-semibold">{e(h)}</th>' for h in t["head"])
+    head = "".join(f'<th scope="col" class="px-3 py-2.5 text-left align-bottom font-semibold sm:px-4 sm:py-3">{e(h)}</th>' for h in t["head"])
     rows = "".join(
         "<tr class=\"border-t border-stone-200\">" + "".join(
-            (f'<th scope="row" class="px-4 py-3 text-left font-medium text-stone-900">{e(c)}</th>' if i == 0
-             else f'<td class="px-4 py-3 text-stone-600">{e(c)}</td>')
+            (f'<th scope="row" class="px-3 py-2.5 text-left align-top font-medium text-stone-900 sm:px-4 sm:py-3">{e(c)}</th>' if i == 0
+             else f'<td class="px-3 py-2.5 align-top text-stone-600 sm:px-4 sm:py-3">{e(c)}</td>')
             for i, c in enumerate(r)) + "</tr>"
         for r in t["rows"]
     )
@@ -421,7 +468,7 @@ def table_html(t):
     return f"""<figure class="mt-8">
   <figcaption class="font-semibold">{e(t['title'])}</figcaption>
   <div class="mt-3 overflow-x-auto rounded-xl border border-stone-200 bg-white">
-    <table class="w-full min-w-[28rem] text-sm"><thead class="bg-stone-100 text-stone-700"><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
+    <table class="w-full text-[13px] leading-snug sm:text-sm"><thead class="bg-stone-100 text-stone-700"><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
   </div>
   {note}
 </figure>"""
@@ -431,62 +478,131 @@ def build_program(pg):
     root = "../"
     path = f"loans/{pg['slug']}.html"
     trail = [("Home", ""), ("Loan Programs", "loans/index.html"), (pg["name"], path)]
+    name, alt = pg["image"]
+    guide_by_slug = {g["slug"]: g for g in GUIDES}
+    pairs = [qa for _, qs in pg["faq_groups"] for qa in qs]
+    check = '<svg class="mt-0.5 h-5 w-5 flex-none text-lime-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>'
+
     tiles = "".join(
-        f'<div class="rounded-xl bg-white p-4 ring-1 ring-stone-200"><dt class="text-xs leading-snug text-stone-500">{e(l)}</dt><dd class="mt-1 text-xl font-bold tracking-tight">{e(v)}</dd></div>'
+        f'<div class="rounded-xl bg-stone-50 px-4 py-3 ring-1 ring-stone-200"><dd class="text-lg font-bold tracking-tight sm:text-xl">{e(v)}</dd><dt class="mt-0.5 text-xs leading-snug text-stone-500">{e(l)}</dt></div>'
         for v, l in pg["highlights"]
     )
+    fit = "".join(f'<li class="flex gap-3">{check}<span>{e(b)}</span></li>' for b in pg["fit"])
     tables = "".join(table_html(t) for t in pg["tables"])
-    pairs = [qa for _, qs in pg["faq_groups"] for qa in qs]
-    toc = "".join(
+
+    # FAQ: grouped accordions, closed by default (the first one open) so the page scans quickly.
+    first = True
+    groups = []
+    for g, qs in pg["faq_groups"]:
+        items = []
+        for q, a in qs:
+            items.append(f"""<details class="group/faq py-4"{' open' if first else ''}>
+  <summary class="flex cursor-pointer list-none items-start justify-between gap-4"><h4 class="font-semibold">{e(q)}</h4><span class="mt-0.5 text-xl leading-none text-stone-400 transition-transform duration-200 group-open/faq:rotate-45" aria-hidden="true">+</span></summary>
+  <p class="mt-2 leading-relaxed text-stone-600">{e(a)}</p>
+</details>""")
+            first = False
+        groups.append(f'<div id="{slug(g)}" class="scroll-mt-24"><h3 class="mt-8 text-xs font-semibold uppercase tracking-wider text-lime-700">{e(g)}</h3><div class="mt-1 divide-y divide-stone-200 border-y border-stone-200">{"".join(items)}</div></div>')
+
+    toc_items = [("fit", "Is it right for you?"), ("guidelines", "Guidelines at a glance"), ("faq", f"FAQ ({len(pairs)} questions)")]
+    toc = "".join(f'<li><a href="#{a}" class="block rounded-md px-3 py-1.5 text-stone-600 hover:bg-stone-100 hover:text-stone-900">{e(t)}</a></li>' for a, t in toc_items)
+    faq_chips = "".join(
         f'<a href="#{slug(g)}" class="rounded-full border border-stone-200 bg-white px-3 py-1 text-sm hover:bg-stone-50">{e(g)}</a>'
         for g, _ in pg["faq_groups"]
     )
-    groups = "".join(
-        f'<section id="{slug(g)}" class="mt-10 scroll-mt-24"><h3 class="text-xl font-semibold tracking-tight">{e(g)}</h3><div class="mt-4 space-y-3">'
-        + "".join(
-            f"""<details class="group rounded-xl border border-stone-200 bg-white p-5 open:shadow-sm" open>
-  <summary class="flex cursor-pointer list-none items-start justify-between gap-4">
-    <h4 class="font-semibold">{e(q)}</h4>
-    <span class="mt-1 text-stone-400 transition-transform duration-200 group-open:rotate-45">+</span>
-  </summary>
-  <p class="mt-3 leading-relaxed text-stone-600">{e(a)}</p>
-</details>"""
-            for q, a in qs)
-        + "</div></section>"
-        for g, qs in pg["faq_groups"]
-    )
-    related = "".join(
-        f'<li><a href="{r}.html" class="font-medium underline decoration-lime decoration-2 underline-offset-4 hover:text-stone-600">{e(PROGRAM_BY_SLUG[r]["name"])}</a></li>'
+
+    related_cards = "".join(
+        f"""<a href="{r}.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+  <div class="overflow-hidden">{thumb(root, PROGRAM_BY_SLUG[r]['image'])}</div>
+  <div class="p-4"><p class="font-semibold tracking-tight group-hover:underline">{e(PROGRAM_BY_SLUG[r]['name'])}</p><p class="mt-1 text-sm leading-snug text-stone-600">{e(PROGRAM_BY_SLUG[r]['card'])}</p></div>
+</a>"""
         for r in pg["related"]
     )
-    body = f"""<article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-  {crumbs_html(root, trail)}
-  <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">{e(pg['title'])}</h1>
-  {byline(root)}
-  {cover(root, pg['image'])}
-  {quick_answer(pg['tldr'])}
-  <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">{tiles}</dl>
-  <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-    <a href="{e(APPLY_URL)}" target="_blank" rel="noopener" class="rounded-md bg-ink px-5 py-3 text-center font-semibold text-white transition-colors duration-150 hover:bg-ink-soft">Apply Now</a>
-    <a href="tel:{PHONE_TEL}" class="rounded-md border border-stone-300 px-5 py-3 text-center font-semibold transition-colors duration-150 hover:bg-white">Call David: {PHONE}</a>
+    guide_links = "".join(
+        f'<li><a href="{root}guides/{gs}.html" class="font-medium underline decoration-lime decoration-2 underline-offset-4 hover:text-stone-600">{e(guide_by_slug[gs]["title"])}</a></li>'
+        for gs in pg.get("guides", [])
+    )
+    guides_block = (f'<div class="mt-8"><h3 class="font-semibold">Related guides</h3><ul class="mt-3 space-y-2 text-sm">{guide_links}</ul></div>'
+                    if guide_links else "")
+
+    cta_buttons = f"""<a href="{e(APPLY_URL)}" target="_blank" rel="noopener" class="rounded-md bg-ink px-5 py-3 text-center text-sm font-semibold text-white transition-colors duration-150 hover:bg-ink-soft">Apply Now</a>
+      <a href="tel:{PHONE_TEL}" class="rounded-md border border-stone-300 bg-white px-5 py-3 text-center text-sm font-semibold transition-colors duration-150 hover:bg-stone-50">Call {PHONE}</a>"""
+
+    body = f"""<section class="border-b border-stone-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    {crumbs_html(root, trail)}
+    <div class="mt-6 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-tight">{e(pg['title'])}</h1>
+        <div class="mt-5 rounded-xl border-l-4 border-lime bg-stone-50 p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">Quick answer</p>
+          <p class="mt-2 leading-relaxed text-stone-800">{e(pg['tldr'])}</p>
+        </div>
+        {byline(root)}
+      </div>
+      <figure class="overflow-hidden rounded-2xl bg-stone-200 lg:col-span-5">
+        <img src="{root}assets/photos/{name}.webp" srcset="{root}assets/photos/{name}-sm.webp 720w, {root}assets/photos/{name}.webp 1600w" sizes="(min-width: 1024px) 440px, 100vw" alt="{e(alt)}" width="1600" height="1067" fetchpriority="high" class="aspect-[16/10] w-full object-cover lg:aspect-[4/5]" />
+      </figure>
+    </div>
+    <dl class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">{tiles}</dl>
   </div>
-  <section class="mt-14">
-    <h2 class="text-2xl font-bold tracking-tight">{e(pg['name'])} guidelines at a glance</h2>
-    {tables}
-  </section>
-  <section class="mt-14" id="faq">
-    <h2 class="text-2xl font-bold tracking-tight">{e(pg['name'])} FAQ</h2>
-    <div class="mt-6 flex flex-wrap gap-2">{toc}</div>
-    {groups}
-  </section>
-  <p class="mt-10 rounded-xl bg-stone-100 p-4 text-xs leading-relaxed text-stone-500">Guidelines summarized from current program requirements as of {UPDATED_HUMAN}. Examples are illustrative, not rate quotes or offers to lend. All loans are subject to credit approval, property eligibility and underwriting, and programs change without notice. Ask David to confirm what applies to you.</p>
-  {sources_html(pg['sources'])}
-  <section class="mt-12 rounded-xl bg-white p-6 ring-1 ring-stone-200">
-    <h2 class="font-semibold">Related loan programs</h2>
-    <ul class="mt-3 space-y-2 text-sm">{related}</ul>
-    <p class="mt-4 text-sm"><a href="index.html" class="font-medium underline decoration-lime decoration-2 underline-offset-4">See all loan programs</a> · <a href="{root}faq.html" class="font-medium underline decoration-lime decoration-2 underline-offset-4">General mortgage FAQ</a></p>
-  </section>
-</article>"""
+</section>
+
+<div class="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-12">
+  <article class="min-w-0 lg:col-span-8">
+    <section id="fit" class="scroll-mt-24">
+      <h2 class="text-2xl font-bold tracking-tight">Is {e(pg['ask'])} right for you?</h2>
+      <p class="mt-2 text-stone-600">It's usually a good fit if:</p>
+      <ul class="mt-4 space-y-3 rounded-xl bg-white p-5 ring-1 ring-stone-200">{fit}</ul>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:hidden">{cta_buttons}</div>
+    </section>
+
+    <section id="guidelines" class="mt-14 scroll-mt-24">
+      <h2 class="text-2xl font-bold tracking-tight">Guidelines at a glance</h2>
+      {tables}
+    </section>
+
+    <section id="faq" class="mt-14 scroll-mt-24">
+      <h2 class="text-2xl font-bold tracking-tight">{e(pg['name'])} FAQ</h2>
+      <p class="mt-2 text-stone-600">Tap a question to see the answer.</p>
+      <div class="mt-4 flex flex-wrap gap-2">{faq_chips}</div>
+      {"".join(groups)}
+    </section>
+
+    <p class="mt-10 rounded-xl bg-stone-100 p-4 text-xs leading-relaxed text-stone-500">Guidelines summarized from current program requirements as of {UPDATED_HUMAN}. Examples are illustrative, not rate quotes or offers to lend. All loans are subject to credit approval, property eligibility and underwriting, and programs change without notice. Ask David to confirm what applies to you.</p>
+    {sources_html(pg['sources'])}
+  </article>
+
+  <aside class="hidden lg:col-span-4 lg:block">
+    <div class="sticky top-24 space-y-6">
+      <div class="rounded-2xl bg-ink p-6 text-white">
+        <div class="flex items-center gap-3">
+          <img src="{root}assets/david-gosselin-headshot.png" alt="" width="200" height="200" class="h-12 w-12 rounded-full ring-2 ring-lime" />
+          <div class="leading-tight"><p class="font-semibold">David Gosselin</p><p class="text-xs text-stone-400">Loan Officer · NMLS #78347</p></div>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-stone-300">Not sure {e(pg['ask'])} is the right fit? Get a straight answer for your situation.</p>
+        <div class="mt-5 flex flex-col gap-2">
+          <a href="{e(APPLY_URL)}" target="_blank" rel="noopener" class="rounded-md bg-lime px-5 py-3 text-center text-sm font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Apply Now</a>
+          <a href="tel:{PHONE_TEL}" class="rounded-md border border-white/20 px-5 py-3 text-center text-sm font-semibold transition-colors duration-150 hover:bg-white/10">Call {PHONE}</a>
+        </div>
+      </div>
+      <nav aria-label="On this page" class="rounded-2xl bg-white p-4 text-sm ring-1 ring-stone-200">
+        <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-stone-500">On this page</p>
+        <ul>{toc}</ul>
+      </nav>
+    </div>
+  </aside>
+</div>
+
+<section class="border-t border-stone-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-2xl font-bold tracking-tight">Related loan programs</h2>
+      <a href="index.html" class="text-sm font-semibold underline decoration-lime decoration-2 underline-offset-4">All loan programs</a>
+    </div>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related_cards}</div>
+    {guides_block}
+  </div>
+</section>"""
     url = f"{SITE_URL}/{path}"
     product = {
         "@context": "https://schema.org",
@@ -524,22 +640,25 @@ def build_programs_index():
     root = "../"
     path = "loans/index.html"
     trail = [("Home", ""), ("Loan Programs", path)]
-    cards = "".join(
-        f"""<a href="{pg['slug']}.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
-  <div class="overflow-hidden">{thumb(root, pg['image'])}</div>
-  <div class="p-6">
-  <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">{sum(len(q) for _, q in pg['faq_groups'])} answered questions</p>
-  <h2 class="mt-2 text-lg font-semibold tracking-tight group-hover:underline">{e(pg['name'])}</h2>
-  <p class="mt-2 text-sm leading-relaxed text-stone-600">{e(pg['card'])}</p>
+    sections = []
+    for group, rows in HOME_ROWS:
+        cards = "".join(
+            f"""<a href="{s}.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+  <div class="overflow-hidden">{thumb(root, PROGRAM_BY_SLUG[s]['image'])}</div>
+  <div class="p-5">
+  <h3 class="text-lg font-semibold tracking-tight group-hover:underline">{e(PROGRAM_BY_SLUG[s]['name'])}</h3>
+  <p class="mt-1.5 text-sm leading-relaxed text-stone-600">{e(PROGRAM_BY_SLUG[s]['card'])}</p>
+  <p class="mt-3 text-xs font-semibold uppercase tracking-wider text-lime-700">{sum(len(q) for _, q in PROGRAM_BY_SLUG[s]['faq_groups'])} questions answered</p>
   </div>
 </a>"""
-        for pg in PROGRAMS
-    )
+            for s, _ in rows
+        )
+        sections.append(f'<section class="mt-12"><h2 class="text-2xl font-bold tracking-tight">{e(group)}</h2><div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{cards}</div></section>')
     body = f"""<section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
   {crumbs_html(root, trail)}
   <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">Loan Programs</h1>
-  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">Specialty mortgage programs explained by loan officer David Gosselin: who qualifies, how much you can borrow, and the questions borrowers ask most.</p>
-  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{cards}</div>
+  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">Every mortgage program David offers, explained: who it fits, the key guidelines, and answers to the questions borrowers ask most.</p>
+  {"".join(sections)}
 </section>"""
     coll = {
         "@context": "https://schema.org",
@@ -549,10 +668,22 @@ def build_programs_index():
         "author": PERSON,
         "hasPart": [{"@type": "WebPage", "name": pg["title"], "url": f"{SITE_URL}/loans/{pg['slug']}.html"} for pg in PROGRAMS],
     }
-    out = page(root=root, path=path, title="Loan Programs: HELOC, FHA 203(k), Buydowns, Foreign National and More",
-               description="Loan program guides with FAQs: HELOCs up to $1 million, FHA 203(k) renovation loans, FHA buydowns, AccessZero down payment assistance, foreign national mortgages and FHA manufactured home loans.",
+    out = page(root=root, path=path, title="Loan Programs: Conventional, FHA, VA, USDA, Jumbo, Refinance, HELOC and More",
+               description="Every loan program David Gosselin offers, with requirements and FAQs: conventional, first-time buyer, FHA, VA, USDA, jumbo, refinance, HELOC, FHA 203(k), buydowns, down payment assistance, manufactured homes and foreign national loans.",
                body=body, schema="\n  ".join([ld(coll), ld(breadcrumbs(trail))]), og_type="website")
     (ROOT / path).write_text(out)
+
+
+def home_loan_rows():
+    """Homepage loan panel lists, generated so every row links to its page."""
+    arrow = '<svg class="mt-1 h-4 w-4 flex-none text-stone-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-lime-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>'
+    out = {}
+    for group, rows in HOME_ROWS:
+        out[group] = "\n".join(
+            f'            <li><a href="loans/{s}.html" class="group -mx-3 flex items-start justify-between gap-3 rounded-lg px-3 py-3 transition-colors duration-150 hover:bg-stone-50"><span><span class="block font-semibold group-hover:underline">{e(PROGRAM_BY_SLUG[s]["short"])}</span><span class="mt-0.5 block text-sm leading-snug text-stone-600">{e(blurb)}</span></span>{arrow}</a></li>'
+            for s, blurb in rows
+        )
+    return out
 
 
 def build_meta_files():
@@ -624,6 +755,9 @@ def fill(s, name, content):
 def build_home():
     p = ROOT / "index.html"
     s = p.read_text()
+    rows = home_loan_rows()
+    for marker, group in [("LOANS_BUY", "Buying a home"), ("LOANS_GOV", "Government-backed"), ("LOANS_REFI", "Refinance & specialty")]:
+        s = fill(s, marker, rows[group])
     lookup = {q: a for _, pairs in FAQ_GROUPS for q, a in pairs}
     pairs = [(q, lookup[q]) for q in HOME_FAQ]
 
@@ -672,9 +806,8 @@ def build_home():
             "@type": "OfferCatalog",
             "name": "Loan options",
             "itemListElement": [
-                {"@type": "Offer", "itemOffered": {"@type": "LoanOrCredit", "name": n}}
-                for n in ["Home Purchase Loan", "Refinance", "Cash-Out Refinance", "FHA Loan", "FHA 203(k) Loan", "VA Loan", "USDA Loan", "Jumbo Loan",
-                          "HELOC", "FHA Temporary Buydown", "AccessZero Down Payment Assistance", "Foreign National Mortgage", "FHA Manufactured Home Loan"]
+                {"@type": "Offer", "itemOffered": {"@type": "LoanOrCredit", "name": pg["name"], "url": f"{SITE_URL}/loans/{pg['slug']}.html"}}
+                for pg in PROGRAMS
             ],
         },
     }

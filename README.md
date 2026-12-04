@@ -12,12 +12,13 @@ Static website for David Gosselin, Loan Officer. *My Smart Loan Officer, Powered
 | `guides/` | Listicle guides + guides index (generated) |
 | `sitemap.xml`, `robots.txt`, `llms.txt` | Crawler / AI answer-engine files (generated) |
 | `tools/content.py` | **All FAQ and guide text lives here** |
-| `tools/programs.py` | **Loan program page text (HELOC, 203(k), buydowns, etc.)** |
+| `tools/programs_core.py` | **Everyday loan program pages (conventional, first-time buyer, FHA, VA, USDA, refinance, jumbo).** Update the loan limits every December. |
+| `tools/programs.py` | **Specialty loan program pages (HELOC, 203(k), buydowns, etc.)** |
 | `tools/build.py` | Generator + site config (`SITE_URL`, `UPDATED`) |
 
 ## Editing content
 
-1. Edit `tools/content.py` (FAQ answers, guide items, sources) or `tools/programs.py` (loan program pages).
+1. Edit `tools/content.py` (FAQ answers, guide items, sources) or `tools/programs_core.py` / `tools/programs.py` (loan program pages). The homepage "Loan options" rows and their order come from `HOME_ROWS` in `tools/build.py`.
 2. Bump `UPDATED` / `UPDATED_HUMAN` in `tools/build.py`. Visible "last updated" dates are a freshness signal for AI engines.
 3. Run `python3 tools/build.py` and commit the regenerated files.
 

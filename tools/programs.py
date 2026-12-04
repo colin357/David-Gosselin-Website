@@ -186,7 +186,7 @@ PROGRAMS = [
             ]),
             ("Properties and renovation projects", [
                 ("What types of properties qualify for an FHA 203(k) loan?",
-                 "Eligible properties include single-family homes, 2-4 unit properties, townhomes and PUDs, condos in FHA-approved projects, site condos, and eligible manufactured homes built after June 15, 1976. The home must have been completed for at least one year before the FHA case number is assigned."),
+                 "Eligible properties include single-family homes, 2-4 unit properties, townhomes and PUDs, condos in FHA-approved projects, site condos, and eligible manufactured homes built on or after June 15, 1976. The home must have been completed for at least one year before the FHA case number is assigned."),
                 ("Can I use a 203(k) loan for an investment property or vacation home?",
                  "No. FHA 203(k) loans are for owner-occupied primary residences only. You can, however, buy a 2-4 unit property, live in one unit and rent out the others."),
                 ("Can I buy a fixer-upper that wouldn't qualify for a regular FHA loan?",
@@ -542,3 +542,67 @@ PROGRAMS = [
         "related": ["fha-203k-renovation-loan", "fha-temporary-buydown"],
     },
 ]
+
+
+# ---------------------------------------------------------------------------
+# Page extras: group (matches the homepage panels), short name (homepage row),
+# "good fit if" bullets, and related guides.
+# ---------------------------------------------------------------------------
+_EXTRAS = {
+    "heloc": {
+        "group": "Refinance & specialty", "short": "HELOC",
+        "fit": [
+            "You have a low first-mortgage rate you don't want to give up",
+            "You need flexible access to cash for renovations, tuition or other large costs",
+            "You have at least 10% equity left after the line and a credit score of 680 or higher",
+        ],
+        "guides": ["signs-its-time-to-refinance"],
+    },
+    "fha-203k-renovation-loan": {
+        "group": "Government-backed", "short": "FHA 203(k) Renovation",
+        "fit": [
+            "You found a home that needs work and want one loan for the price and the repairs",
+            "You want to renovate your current home without a separate construction loan",
+            "You qualify for FHA, with as little as 3.5% down on the total cost",
+        ],
+        "guides": ["fha-vs-conventional-loans"],
+    },
+    "accesszero-fha-down-payment-assistance": {
+        "group": "Buying a home", "short": "AccessZero Down Payment Assistance",
+        "fit": [
+            "You qualify for an FHA loan but don't have savings for the down payment",
+            "You want assistance without a first-time buyer requirement",
+            "You are buying a primary residence and plan to live there",
+        ],
+        "guides": ["first-time-homebuyer-mistakes"],
+    },
+    "foreign-national-mortgage": {
+        "group": "Refinance & specialty", "short": "Foreign National Mortgages",
+        "fit": [
+            "You live outside the U.S. and are buying a second home or investment property here",
+            "You have no U.S. credit history or Social Security number",
+            "You can document income with an employer or accountant letter instead of U.S. tax returns",
+        ],
+        "guides": [],
+    },
+    "fha-temporary-buydown": {
+        "group": "Buying a home", "short": "FHA 2-1 Buydown",
+        "fit": [
+            "The seller is offering concessions and you want lower payments in the first years",
+            "You expect your income to rise over the next two to three years",
+            "You qualify for FHA at the full note rate",
+        ],
+        "guides": ["fha-vs-conventional-loans"],
+    },
+    "fha-manufactured-home-loan": {
+        "group": "Government-backed", "short": "Manufactured Homes",
+        "fit": [
+            "You are buying a HUD Code manufactured home built on or after June 15, 1976",
+            "The home sits, or will sit, on a permanent foundation on land you own",
+            "You want FHA's 3.5% down payment and flexible credit",
+        ],
+        "guides": [],
+    },
+}
+for _p in PROGRAMS:
+    _p.update(_EXTRAS[_p["slug"]])
