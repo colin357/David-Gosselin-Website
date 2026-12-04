@@ -8,14 +8,16 @@ Static website for David Gosselin, Loan Officer. *My Smart Loan Officer, Powered
 | --- | --- |
 | `index.html` | Homepage (hand-edited, except the blocks between `START`/`END` markers) |
 | `faq.html` | Full mortgage FAQ (generated) |
+| `loans/` | Loan program pages with FAQs + programs index (generated) |
 | `guides/` | Listicle guides + guides index (generated) |
 | `sitemap.xml`, `robots.txt`, `llms.txt` | Crawler / AI answer-engine files (generated) |
 | `tools/content.py` | **All FAQ and guide text lives here** |
+| `tools/programs.py` | **Loan program page text (HELOC, 203(k), buydowns, etc.)** |
 | `tools/build.py` | Generator + site config (`SITE_URL`, `UPDATED`) |
 
 ## Editing content
 
-1. Edit `tools/content.py` (FAQ answers, guide items, sources).
+1. Edit `tools/content.py` (FAQ answers, guide items, sources) or `tools/programs.py` (loan program pages).
 2. Bump `UPDATED` / `UPDATED_HUMAN` in `tools/build.py`. Visible "last updated" dates are a freshness signal for AI engines.
 3. Run `python3 tools/build.py` and commit the regenerated files.
 
