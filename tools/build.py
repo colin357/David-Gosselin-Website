@@ -31,7 +31,7 @@ UPDATED_HUMAN = "December 4, 2026"
 AUTHOR = "David Gosselin"
 BRAND = "My Smart Loan Officer"
 PHONE = "(303) 204-0193"
-ADDRESS = "800 Ponce de Leon Dr, Fort Lauderdale, FL 33316"
+ADDRESS = "1000 S Pine Island Rd, Suite 222, Plantation, FL 33324"
 LICENSES = "CA LIC# CA-CA-DBO78347 | CO LIC# CO-100007523 | FL LIC# FL-LO3563 | GA LIC# GA-78347"
 PHONE_TEL = "+13032040193"
 APPLY_URL = "https://apply.loandepot.com/mortgage/welcome?LO=1&refid=f2dda012-8767-428e-96bc-d3b0fa92d7a1&source=cookied-lo-apply&leadsource=Organic&ldec=Organic"
@@ -631,8 +631,8 @@ def build_home():
         "parentOrganization": {"@type": "Organization", "name": "loanDepot", "url": "https://www.loandepot.com"},
         "email": "david@mysmartloanofficer.com",
         "telephone": "+1-303-204-0193",
-        "address": {"@type": "PostalAddress", "streetAddress": "800 Ponce de Leon Dr", "addressLocality": "Fort Lauderdale",
-                    "addressRegion": "FL", "postalCode": "33316", "addressCountry": "US"},
+        "address": {"@type": "PostalAddress", "streetAddress": "1000 S Pine Island Rd, Suite 222", "addressLocality": "Plantation",
+                    "addressRegion": "FL", "postalCode": "33324", "addressCountry": "US"},
         "potentialAction": {"@type": "ApplyAction", "name": "Apply for a mortgage", "target": APPLY_URL},
         "areaServed": [{"@type": "State", "name": n} for n in ["Florida", "California", "Colorado", "Georgia"]] + [{"@type": "City", "name": f"{c}, FL"} for c in AREAS[1:]],
         "knowsAbout": ["Mortgage pre-approval", "Home purchase loans", "Refinancing", "Cash-out refinance",
