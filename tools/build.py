@@ -17,7 +17,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from content import FAQ_GROUPS, GUIDES, SOURCES  # noqa: E402
+from content import FAQ_GROUPS, GOOGLE_REVIEWS, GUIDES, REVIEWS, SOURCES  # noqa: E402
 from programs import PROGRAMS as SPECIALTY_PROGRAMS, PROGRAM_SOURCES  # noqa: E402
 from programs_core import CORE_PROGRAMS, CORE_SOURCES  # noqa: E402
 
@@ -160,6 +160,65 @@ def faq_ld(pairs):
 
 
 # ---------------------------------------------------------------- layout
+GOOGLE_G = '<svg viewBox="0 0 48 48" class="h-9 w-9 flex-none" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
+
+
+def stars(n=5, cls="h-4 w-4"):
+    star = f'<svg class="{cls} text-amber-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 0 0 .95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 0 0-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 0 0-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 0 0-.36-1.12l-2.8-2.03c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 0 0 .95-.69l1.07-3.29z"/></svg>'
+    return f'<span class="flex">{star * n}</span>'
+
+
+def review_badge():
+    """Floating Google rating badge (bottom-left), dismissible for the session."""
+    g = GOOGLE_REVIEWS
+    count = f'{g["count"]} reviews' if g.get("count") else "Google reviews"
+    return f"""<div id="gReviewBadge" class="pointer-events-none fixed bottom-4 left-4 z-50 translate-y-4 opacity-0 transition-all duration-500 sm:bottom-6 sm:left-6" role="complementary" aria-label="Google rating">
+  <div class="pointer-events-auto relative flex items-center gap-3 rounded-2xl bg-white py-3 pl-4 pr-5 shadow-xl shadow-stone-900/15 ring-1 ring-stone-200 sm:gap-4 sm:py-4 sm:pl-5 sm:pr-6">
+    {GOOGLE_G}
+    <div>
+      <div class="flex items-center gap-2"><span class="text-2xl font-bold leading-none tracking-tight">{e(g["rating"])}</span>{stars(5, "h-4 w-4 sm:h-5 sm:w-5")}<span class="sr-only">out of 5 stars on Google</span></div>
+      <p class="mt-1 text-sm text-stone-500"><a href="{e(g["profile_url"])}" target="_blank" rel="noopener" class="hover:underline">{e(count)}</a> · <a href="{e(g["review_url"])}" target="_blank" rel="noopener" class="font-medium text-[#1a73e8] hover:underline">Leave a review</a></p>
+    </div>
+    <button type="button" aria-label="Close" class="absolute -right-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full bg-ink text-white shadow transition-colors hover:bg-ink-soft" onclick="document.getElementById('gReviewBadge').remove();try{{sessionStorage.setItem('gBadgeClosed','1')}}catch(_){{}}"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+<script>(function(){{var b=document.getElementById('gReviewBadge');try{{if(sessionStorage.getItem('gBadgeClosed')){{b.remove();return}}}}catch(_){{}}setTimeout(function(){{b.classList.remove('opacity-0','translate-y-4')}},1500)}})();</script>"""
+
+
+def reviews_section():
+    """Homepage reviews block. Empty (and hidden) until REVIEWS has real entries."""
+    if not REVIEWS:
+        return "    <!-- Add real Google reviews to REVIEWS in tools/content.py to show this section. -->"
+    g = GOOGLE_REVIEWS
+    cards = "\n".join(
+        f"""        <figure class="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-stone-200">
+          {stars(r.get("stars", 5))}
+          <blockquote class="mt-4 flex-1 leading-relaxed text-stone-700">&ldquo;{e(r["text"])}&rdquo;</blockquote>
+          <figcaption class="mt-5 flex items-center justify-between text-sm"><span class="font-semibold">{e(r["name"])}</span>{('<span class="text-stone-400">' + e(r["date"]) + '</span>') if r.get("date") else '<span class="flex items-center gap-1.5 text-xs text-stone-400">' + GOOGLE_G.replace('h-9 w-9', 'h-4 w-4') + 'Google review</span>'}</figcaption>
+        </figure>"""
+        for r in REVIEWS[:6]
+    )
+    count = f' from {g["count"]} reviews' if g.get("count") else ""
+    return f"""    <section id="reviews" class="bg-stone-50 py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-lime-700">Reviews</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">What clients say about working with David.</h2>
+            <p class="mt-3 flex items-center gap-2 text-stone-600">{stars(5)} <span><strong class="text-stone-900">{e(g["rating"])}</strong> on Google{e(count)}</span></p>
+          </div>
+          <div class="flex gap-3 text-sm">
+            <a href="{e(g["profile_url"])}" target="_blank" rel="noopener" class="rounded-md border border-stone-300 px-4 py-2.5 font-semibold hover:bg-white">Read all reviews</a>
+            <a href="{e(g["review_url"])}" target="_blank" rel="noopener" class="rounded-md bg-ink px-4 py-2.5 font-semibold text-white hover:bg-ink-soft">Leave a review</a>
+          </div>
+        </div>
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+{cards}
+        </div>
+      </div>
+    </section>"""
+
+
 def page(*, root, path, title, description, body, schema, og_type="article", og_image=None):
     canonical = f"{SITE_URL}/{path}"
     return f"""<!doctype html>
@@ -198,6 +257,7 @@ def page(*, root, path, title, description, body, schema, og_type="article", og_
 </main>
 {footer(root)}
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+{review_badge()}
 </body>
 </html>
 """
@@ -776,6 +836,8 @@ def build_home():
     p = ROOT / "index.html"
     s = p.read_text()
     rows = home_loan_rows()
+    s = fill(s, "REVIEW_BADGE", review_badge())
+    s = fill(s, "REVIEWS", reviews_section())
     for marker, group in [("LOANS_BUY", "Buying a home"), ("LOANS_GOV", "Government-backed"), ("LOANS_REFI", "Refinance & specialty")]:
         s = fill(s, marker, rows[group])
     lookup = {q: a for _, pairs in FAQ_GROUPS for q, a in pairs}
