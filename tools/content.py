@@ -73,7 +73,7 @@ FAQ_GROUPS = [
         ("What does 'My Smart Loan Officer, Powered by loanDepot' mean?",
          "My Smart Loan Officer is David Gosselin's personal brand, and every loan is originated through loanDepot. Clients get one-on-one guidance from David combined with loanDepot's loan programs, digital application and closing team."),
         ("How do I get started?",
-         "The fastest way to start is to call David at (303) 204-0193 or apply online through loanDepot's secure application from this website. You can also send a message through the contact form for a short conversation about your goals first. Most borrowers receive a pre-approval within a few business days."),
+         "The fastest way to start is to call David at (303) 204-0193 or apply online through loanDepot's secure application from this website. You can also email david@mysmartloanofficer.com to set up a short conversation about your goals first. Most borrowers receive a pre-approval within a few business days."),
     ]),
 ]
 
