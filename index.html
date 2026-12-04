@@ -376,7 +376,7 @@
       <div class="grain absolute inset-0"></div>
       <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-lime/10 blur-3xl"></div>
       <div class="relative mx-auto grid max-w-6xl gap-4 px-4 py-12 sm:px-6 md:grid-cols-12 md:gap-8 md:pb-0 md:pt-20">
-        <div class="md:col-span-7 md:pb-20">
+        <div class="md:col-span-7 md:pb-20 lg:col-span-6">
           <!-- Mobile only: compact headshot + name (large cutout is desktop only) -->
           <div class="mb-8 flex items-center gap-4 md:hidden">
             <span class="relative block h-20 w-20 flex-none overflow-hidden rounded-full bg-lime/20 ring-2 ring-lime">
@@ -387,7 +387,7 @@
               <span class="block text-sm text-stone-400">Loan Officer · NMLS #78347</span>
             </span>
           </div>
-          <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl">
             Smarter home financing,<br />
             <span class="relative inline-block">
               <span class="relative z-10">built around you.</span>
@@ -409,10 +409,10 @@
         </div>
 
         <!-- Headshot: transparent cutout sitting on the hero's bottom edge -->
-        <div class="relative hidden items-end justify-end md:col-span-5 md:flex">
-          <div class="absolute bottom-0 right-6 h-80 w-80 rounded-full bg-lime/25 blur-3xl lg:h-96 lg:w-96"></div>
-          <img src="assets/david-gosselin-headshot.png" alt="David Gosselin, loan officer, My Smart Loan Officer powered by loanDepot" width="200" height="200"
-               class="relative block w-full max-w-[29rem]" />
+        <div class="relative hidden items-end justify-end md:col-span-5 md:flex lg:col-span-6">
+          <div class="absolute bottom-0 right-6 h-80 w-80 rounded-full bg-lime/25 blur-3xl lg:h-[30rem] lg:w-[30rem]"></div>
+          <img src="assets/david-gosselin-hero.webp" alt="David Gosselin, loan officer, My Smart Loan Officer powered by loanDepot, on the phone with a client" width="960" height="1190" fetchpriority="high"
+               class="relative block w-full max-w-[30rem] md:-mr-6 lg:max-w-[38rem] lg:-mr-10" />
         </div>
       </div>
     </section>
@@ -435,7 +435,9 @@
         <p class="mt-4 leading-relaxed text-stone-600">We start with your goals, budget and timeline, then match you to the program that fits.</p>
       </div>
       <div class="mt-12 grid gap-6 lg:grid-cols-3">
-        <div class="rounded-xl border border-stone-200 bg-white p-6">
+        <div class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+          <img src="assets/photos/home-buying-sm.webp" alt="A couple carrying moving boxes into their new Florida home" width="720" height="405" loading="lazy" class="aspect-[16/8] w-full object-cover" />
+          <div class="p-6 pt-5">
           <div class="flex items-center gap-3">
             <div class="grid h-10 w-10 place-items-center rounded-lg bg-lime-50 text-lime-700"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
             <h3 class="font-semibold tracking-tight">Buying a home</h3>
@@ -446,8 +448,11 @@
             <li><a href="loans/accesszero-fha-down-payment-assistance.html" class="group -mx-3 flex items-start justify-between gap-3 rounded-lg px-3 py-3 transition-colors duration-150 hover:bg-stone-50"><span><span class="block font-semibold group-hover:underline">AccessZero Down Payment Assistance</span><span class="mt-0.5 block text-sm leading-snug text-stone-600">FHA loan plus 3.5% or 5% down payment assistance.</span></span><svg class="mt-1 h-4 w-4 flex-none text-stone-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-lime-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg></a></li>
             <li><a href="loans/fha-temporary-buydown.html" class="group -mx-3 flex items-start justify-between gap-3 rounded-lg px-3 py-3 transition-colors duration-150 hover:bg-stone-50"><span><span class="block font-semibold group-hover:underline">FHA 2-1 Buydown</span><span class="mt-0.5 block text-sm leading-snug text-stone-600">Seller-paid lower payments for your first years.</span></span><svg class="mt-1 h-4 w-4 flex-none text-stone-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-lime-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg></a></li>
           </ul>
+          </div>
         </div>
-        <div class="rounded-xl border border-stone-200 bg-white p-6">
+        <div class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+          <img src="assets/photos/home-government-sm.webp" alt="A single-story Florida home with an American flag on the porch" width="720" height="405" loading="lazy" class="aspect-[16/8] w-full object-cover" />
+          <div class="p-6 pt-5">
           <div class="flex items-center gap-3">
             <div class="grid h-10 w-10 place-items-center rounded-lg bg-lime-50 text-lime-700"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
             <h3 class="font-semibold tracking-tight">Government-backed</h3>
@@ -459,8 +464,11 @@
             <li><a href="loans/fha-203k-renovation-loan.html" class="group -mx-3 flex items-start justify-between gap-3 rounded-lg px-3 py-3 transition-colors duration-150 hover:bg-stone-50"><span><span class="block font-semibold group-hover:underline">FHA 203(k) Renovation</span><span class="mt-0.5 block text-sm leading-snug text-stone-600">Buy or refinance and finance repairs in one loan.</span></span><svg class="mt-1 h-4 w-4 flex-none text-stone-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-lime-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg></a></li>
             <li><a href="loans/fha-manufactured-home-loan.html" class="group -mx-3 flex items-start justify-between gap-3 rounded-lg px-3 py-3 transition-colors duration-150 hover:bg-stone-50"><span><span class="block font-semibold group-hover:underline">Manufactured Homes</span><span class="mt-0.5 block text-sm leading-snug text-stone-600">FHA financing for HUD Code homes on a permanent foundation.</span></span><svg class="mt-1 h-4 w-4 flex-none text-stone-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-lime-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg></a></li>
           </ul>
+          </div>
         </div>
-        <div class="rounded-xl border border-stone-200 bg-white p-6">
+        <div class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+          <img src="assets/photos/home-refinance-sm.webp" alt="A Fort Lauderdale waterfront home with a pool and dock at dusk" width="720" height="405" loading="lazy" class="aspect-[16/8] w-full object-cover" />
+          <div class="p-6 pt-5">
           <div class="flex items-center gap-3">
             <div class="grid h-10 w-10 place-items-center rounded-lg bg-lime-50 text-lime-700"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v6h6M20 20v-6h-6M5.5 15a7 7 0 0 0 12.3 2.2M18.5 9A7 7 0 0 0 6.2 6.8"/></svg></div>
             <h3 class="font-semibold tracking-tight">Refinance & specialty</h3>
@@ -471,6 +479,7 @@
             <li class="py-3"><span><span class="block font-semibold">Jumbo Loans</span><span class="mt-0.5 block text-sm leading-snug text-stone-600">Financing above conforming limits for higher-priced homes.</span></span></li>
             <li><a href="loans/foreign-national-mortgage.html" class="group -mx-3 flex items-start justify-between gap-3 rounded-lg px-3 py-3 transition-colors duration-150 hover:bg-stone-50"><span><span class="block font-semibold group-hover:underline">Foreign National Mortgages</span><span class="mt-0.5 block text-sm leading-snug text-stone-600">U.S. property financing for international buyers.</span></span><svg class="mt-1 h-4 w-4 flex-none text-stone-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-lime-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg></a></li>
           </ul>
+          </div>
         </div>
       </div>
       <p class="mt-8 text-sm"><a href="loans/index.html" class="font-semibold underline decoration-lime decoration-2 underline-offset-4 hover:text-stone-600">See every loan program and its FAQ &rarr;</a></p>
@@ -479,11 +488,17 @@
     <!-- ========== PROCESS ========== -->
     <section id="process" class="bg-white py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div class="relative order-last lg:order-first">
+          <div class="absolute -bottom-3 -left-3 h-full w-full rounded-2xl bg-lime"></div>
+          <img src="assets/photos/home-process-keys.webp" srcset="assets/photos/home-process-keys-sm.webp 720w, assets/photos/home-process-keys.webp 1600w" sizes="(min-width: 1024px) 560px, 100vw" alt="New house keys being handed over at the front door of a Florida home" width="1600" height="1200" loading="lazy" class="relative aspect-[4/3] w-full rounded-2xl object-cover" />
+        </div>
+        <div>
         <div class="max-w-2xl">
           <p class="text-sm font-semibold uppercase tracking-wider text-lime-700">How It Works</p>
           <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Four steps from first call to keys.</h2>
         </div>
-        <ol class="mt-12 grid gap-8 md:grid-cols-4">
+        <ol class="mt-10 grid gap-8 sm:grid-cols-2">
           <li class="relative">
             <span class="num text-5xl font-extrabold tracking-tight text-stone-200">01</span>
             <h3 class="mt-2 font-semibold">Talk it through</h3>
@@ -505,6 +520,8 @@
             <p class="mt-2 text-sm leading-relaxed text-stone-600">Clear updates through underwriting all the way to the closing table.</p>
           </li>
         </ol>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -592,29 +609,47 @@
       </div>
       <!-- GUIDES:START (generated by tools/build.py) -->
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <a href="guides/how-to-get-pre-approved-for-a-mortgage.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">7-point guide</p>
-          <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">How to Get Pre-Approved for a Mortgage: 7 Steps</h3>
+        <a href="guides/how-to-get-pre-approved-for-a-mortgage.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+          <div class="overflow-hidden"><img src="assets/photos/guide-pre-approval-sm.webp" alt="A homebuyer on her sofa celebrating good news about her mortgage pre-approval" width="720" height="405" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] " /></div>
+          <div class="p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">7-point guide</p>
+            <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">How to Get Pre-Approved for a Mortgage: 7 Steps</h3>
+          </div>
         </a>
-        <a href="guides/first-time-homebuyer-mistakes.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">10-point guide</p>
-          <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">10 First-Time Homebuyer Mistakes (and How to Avoid Them)</h3>
+        <a href="guides/first-time-homebuyer-mistakes.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+          <div class="overflow-hidden"><img src="assets/photos/guide-first-time-buyer-sm.webp" alt="A young couple touring an empty Florida home before making an offer" width="720" height="405" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] " /></div>
+          <div class="p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">10-point guide</p>
+            <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">10 First-Time Homebuyer Mistakes (and How to Avoid Them)</h3>
+          </div>
         </a>
-        <a href="guides/signs-its-time-to-refinance.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">6-point guide</p>
-          <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">6 Signs It&#x27;s Time to Refinance Your Mortgage</h3>
+        <a href="guides/signs-its-time-to-refinance.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+          <div class="overflow-hidden"><img src="assets/photos/guide-refinance-sm.webp" alt="A homeowner reviewing refinance paperwork and a calculator at his desk" width="720" height="405" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] " /></div>
+          <div class="p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">6-point guide</p>
+            <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">6 Signs It&#x27;s Time to Refinance Your Mortgage</h3>
+          </div>
         </a>
-        <a href="guides/fha-vs-conventional-loans.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">7-point guide</p>
-          <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">FHA vs. Conventional Loans: 7 Key Differences</h3>
+        <a href="guides/fha-vs-conventional-loans.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+          <div class="overflow-hidden"><img src="assets/photos/guide-fha-vs-conventional-sm.webp" alt="Two neighboring South Florida homes side by side at golden hour" width="720" height="405" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] " /></div>
+          <div class="p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">7-point guide</p>
+            <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">FHA vs. Conventional Loans: 7 Key Differences</h3>
+          </div>
         </a>
-        <a href="guides/mortgage-documents-checklist.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">9-point guide</p>
-          <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">Mortgage Document Checklist: 9 Things You&#x27;ll Need</h3>
+        <a href="guides/mortgage-documents-checklist.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+          <div class="overflow-hidden"><img src="assets/photos/guide-documents-sm.webp" alt="Mortgage application documents, folders and a house key arranged on a table" width="720" height="405" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] " /></div>
+          <div class="p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">9-point guide</p>
+            <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">Mortgage Document Checklist: 9 Things You&#x27;ll Need</h3>
+          </div>
         </a>
-        <a href="guides/va-loan-benefits.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">8-point guide</p>
-          <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">8 VA Loan Benefits Every Veteran Should Know</h3>
+        <a href="guides/va-loan-benefits.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+          <div class="overflow-hidden"><img src="assets/photos/guide-va-loan-sm.webp" alt="A Navy veteran and his family on the steps of their new Florida home" width="720" height="405" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] " /></div>
+          <div class="p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">8-point guide</p>
+            <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">8 VA Loan Benefits Every Veteran Should Know</h3>
+          </div>
         </a>
       </div>
       <!-- GUIDES:END -->
