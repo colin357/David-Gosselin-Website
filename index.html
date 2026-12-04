@@ -714,44 +714,31 @@
     <!-- ========== CONTACT ========== -->
     <section id="contact" class="relative overflow-hidden bg-ink py-20 text-white">
       <div class="grain absolute inset-0"></div>
-      <div class="relative mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
         <div>
           <p class="text-sm font-semibold uppercase tracking-wider text-lime">Let's Talk</p>
           <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Ready to make a smart move?</h2>
-          <p class="mt-4 max-w-md leading-relaxed text-stone-300">Send a note and I'll follow up personally, usually within one business day.</p>
+          <p class="mt-4 max-w-md leading-relaxed text-stone-300">Call, email or apply online, and I'll follow up personally, usually within one business day.</p>
           <dl class="mt-10 space-y-5 text-sm">
             <div class="flex gap-4"><dt class="w-16 flex-none text-stone-400">Phone</dt><dd><a href="tel:+13032040193" class="font-semibold hover:text-lime">(303) 204-0193</a></dd></div>
             <div class="flex gap-4"><dt class="w-16 flex-none text-stone-400">Email</dt><dd><a href="mailto:david@mysmartloanofficer.com" class="font-semibold hover:text-lime">david@mysmartloanofficer.com</a></dd></div>
             <div class="flex gap-4"><dt class="w-16 flex-none text-stone-400">Office</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=1000+S+Pine+Island+Rd+Suite+222%2C+Plantation%2C+FL+33324" target="_blank" rel="noopener" class="font-semibold hover:text-lime">1000 S Pine Island Rd, Suite 222<br />Plantation, FL 33324</a></dd></div>
             <div class="flex gap-4"><dt class="w-16 flex-none text-stone-400">NMLS</dt><dd class="font-semibold">#78347</dd></div>
           </dl>
-          <div class="mt-10 rounded-xl border border-white/10 bg-white/5 p-6">
-            <p class="font-semibold">Ready to apply now?</p>
-            <p class="mt-1 text-sm text-stone-400">Start your secure loanDepot application online, and I'll follow up with you personally.</p>
-            <a href="https://apply.loandepot.com/mortgage/welcome?LO=1&amp;refid=f2dda012-8767-428e-96bc-d3b0fa92d7a1&amp;source=cookied-lo-apply&amp;leadsource=Organic&amp;ldec=Organic" target="_blank" rel="noopener" class="mt-4 inline-block rounded-md bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Apply Online</a>
-          </div>
         </div>
 
-        <form id="contactForm" class="rounded-2xl bg-white p-6 text-stone-900 shadow-2xl shadow-black/40 sm:p-8">
-          <div class="grid gap-4 sm:grid-cols-2">
-            <label class="block text-sm"><span class="text-stone-600">First name</span>
-              <input required name="first" class="mt-1 w-full rounded-md border border-stone-200 px-3 py-2 outline-none transition-colors duration-150 focus:border-ink focus:ring-2 focus:ring-lime/60" /></label>
-            <label class="block text-sm"><span class="text-stone-600">Last name</span>
-              <input required name="last" class="mt-1 w-full rounded-md border border-stone-200 px-3 py-2 outline-none transition-colors duration-150 focus:border-ink focus:ring-2 focus:ring-lime/60" /></label>
-            <label class="block text-sm"><span class="text-stone-600">Email</span>
-              <input required type="email" name="email" class="mt-1 w-full rounded-md border border-stone-200 px-3 py-2 outline-none transition-colors duration-150 focus:border-ink focus:ring-2 focus:ring-lime/60" /></label>
-            <label class="block text-sm"><span class="text-stone-600">Phone</span>
-              <input type="tel" name="phone" class="mt-1 w-full rounded-md border border-stone-200 px-3 py-2 outline-none transition-colors duration-150 focus:border-ink focus:ring-2 focus:ring-lime/60" /></label>
-            <label class="block text-sm sm:col-span-2"><span class="text-stone-600">I'm interested in</span>
-              <select name="interest" class="mt-1 w-full rounded-md border border-stone-200 bg-white px-3 py-2 outline-none transition-colors duration-150 focus:border-ink focus:ring-2 focus:ring-lime/60">
-                <option>Buying a home</option><option>Refinancing</option><option>Cash-out refinance</option><option>VA loan</option><option>Just exploring</option>
-              </select></label>
-            <label class="block text-sm sm:col-span-2"><span class="text-stone-600">Message (optional)</span>
-              <textarea name="message" rows="3" class="mt-1 w-full rounded-md border border-stone-200 px-3 py-2 outline-none transition-colors duration-150 focus:border-ink focus:ring-2 focus:ring-lime/60"></textarea></label>
+        <div class="rounded-2xl bg-white p-8 text-stone-900 shadow-2xl shadow-black/40 sm:p-10">
+          <div class="flex items-center gap-4">
+            <img src="assets/david-gosselin-headshot.png" alt="David Gosselin" width="200" height="200" loading="lazy" class="h-14 w-14 rounded-full ring-2 ring-lime" />
+            <div class="leading-tight"><p class="font-semibold">David Gosselin</p><p class="text-sm text-stone-500">Loan Officer · NMLS #78347</p></div>
           </div>
-          <button type="submit" class="mt-6 w-full rounded-md bg-lime px-6 py-3 font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Send Message</button>
-          <p class="mt-3 text-center text-xs text-stone-400">By submitting, you agree to be contacted about your inquiry.</p>
-        </form>
+          <h3 class="mt-6 text-2xl font-bold tracking-tight">Ready to apply now?</h3>
+          <p class="mt-2 leading-relaxed text-stone-600">Start your secure loanDepot application online, and I'll follow up with you personally. Prefer to talk first? Give me a call.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="https://apply.loandepot.com/mortgage/welcome?LO=1&amp;refid=f2dda012-8767-428e-96bc-d3b0fa92d7a1&amp;source=cookied-lo-apply&amp;leadsource=Organic&amp;ldec=Organic" target="_blank" rel="noopener" class="flex-1 rounded-md bg-lime px-6 py-3 text-center font-semibold text-ink transition-colors duration-150 hover:bg-lime-600">Apply Online</a>
+            <a href="tel:+13032040193" class="flex-1 rounded-md border border-stone-300 px-6 py-3 text-center font-semibold transition-colors duration-150 hover:bg-stone-50">Call (303) 204-0193</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -811,16 +798,6 @@
     ['price', 'down', 'rate'].forEach((id) => $(id).addEventListener('input', calc));
     document.querySelectorAll('.term').forEach((b) => b.addEventListener('click', () => { term = +b.dataset.term; calc(); }));
     calc();
-
-    // ---- Contact form ----
-    // No backend yet: opens the visitor's email client with the details filled in.
-    // Swap for a form service (Formspree, Netlify Forms, CRM webhook) when ready.
-    $('contactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const body = `Name: ${f.get('first')} ${f.get('last')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nInterest: ${f.get('interest')}\n\n${f.get('message')}`;
-      window.location.href = `mailto:david@mysmartloanofficer.com?subject=${encodeURIComponent('Website inquiry: ' + f.get('interest'))}&body=${encodeURIComponent(body)}`;
-    });
 
     $('yr').textContent = new Date().getFullYear();
   </script>
