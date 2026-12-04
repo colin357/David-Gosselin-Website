@@ -25,6 +25,7 @@ PROGRAMS = [
     # ------------------------------------------------------------------ HELOC
     {
         "slug": "heloc",
+        "image": ("heloc-kitchen", "Homeowners relaxing in their newly remodeled Florida kitchen"),
         "name": "HELOC",
         "title": "HELOC: Home Equity Line of Credit up to $1 Million",
         "card": "Borrow against your equity without giving up a low first-mortgage rate. Lines up to $1 million.",
@@ -136,6 +137,7 @@ PROGRAMS = [
     # ------------------------------------------------------------------ 203(k)
     {
         "slug": "fha-203k-renovation-loan",
+        "image": ("fha-203k-renovation", "A contractor and homeowners reviewing renovation plans inside a Florida house under renovation"),
         "name": "FHA 203(k) Renovation Loan",
         "title": "FHA 203(k) Renovation Loan: Buy and Renovate With One Mortgage",
         "card": "Finance the home and the renovation in one FHA loan, with 3.5% down and scores from 580.",
@@ -217,6 +219,7 @@ PROGRAMS = [
     # ------------------------------------------------------------------ AccessZero
     {
         "slug": "accesszero-fha-down-payment-assistance",
+        "image": ("accesszero-family", "A young family holding up the key to their first home"),
         "name": "AccessZero Down Payment Assistance",
         "title": "AccessZero: FHA Loan With 3.5% or 5% Down Payment Assistance",
         "card": "An FHA first mortgage paired with 3.5% or 5% down payment assistance. First-time buyer not required.",
@@ -287,6 +290,7 @@ PROGRAMS = [
     # ------------------------------------------------------------------ Foreign national
     {
         "slug": "foreign-national-mortgage",
+        "image": ("foreign-national-miami-condo", "A Miami condo balcony overlooking Biscayne Bay and residential towers"),
         "name": "Foreign National Mortgage",
         "title": "Foreign National Mortgage: Buy U.S. Property Without U.S. Tax Returns",
         "card": "Financing for international buyers of U.S. vacation homes and investment property, no U.S. tax returns needed.",
@@ -369,6 +373,7 @@ PROGRAMS = [
     # ------------------------------------------------------------------ FHA buydown
     {
         "slug": "fha-temporary-buydown",
+        "image": ("fha-buydown-budget", "A couple happily reviewing their lower monthly budget at home"),
         "name": "FHA 2-1 Temporary Buydown",
         "title": "FHA 2-1 Buydown: Lower Your Payments for the First Years",
         "card": "Seller-paid 1-0, 2-1 and 3-2-1 buydowns that cut your FHA payment for the first one to three years.",
@@ -456,6 +461,7 @@ PROGRAMS = [
     # ------------------------------------------------------------------ Manufactured homes
     {
         "slug": "fha-manufactured-home-loan",
+        "image": ("manufactured-home", "A well-kept manufactured home with a covered front porch in Florida"),
         "name": "FHA Manufactured Home Loan",
         "title": "FHA Manufactured Home Loans: Eligibility, Foundations and HUD Labels",
         "card": "FHA financing for manufactured homes built to the HUD Code, on a permanent foundation, as your primary residence.",

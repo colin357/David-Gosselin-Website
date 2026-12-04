@@ -83,6 +83,7 @@ FAQ_GROUPS = [
 GUIDES = [
     {
         "slug": "how-to-get-pre-approved-for-a-mortgage",
+        "image": ("guide-pre-approval", "A homebuyer on her sofa celebrating good news about her mortgage pre-approval"),
         "title": "How to Get Pre-Approved for a Mortgage: 7 Steps",
         "description": "The 7 steps to get pre-approved for a mortgage, from checking your credit to receiving your letter, explained by loan officer David Gosselin.",
         "tldr": "To get pre-approved for a mortgage, check your credit, set a budget, gather income and asset documents, choose a lender, complete the application, authorize a credit check, and receive your pre-approval letter. Most buyers can finish in one to three business days once documents are ready.",
@@ -103,6 +104,7 @@ GUIDES = [
     },
     {
         "slug": "first-time-homebuyer-mistakes",
+        "image": ("guide-first-time-buyer", "A young couple touring an empty Florida home before making an offer"),
         "title": "10 First-Time Homebuyer Mistakes (and How to Avoid Them)",
         "description": "The 10 most common first-time homebuyer mistakes, from skipping pre-approval to opening new credit before closing, and how to avoid each one.",
         "tldr": "The most common first-time homebuyer mistakes are house hunting before pre-approval, assuming you need 20% down, forgetting closing costs, opening new credit before closing, and skipping the home inspection. Each is avoidable with a plan made before you start touring homes.",
@@ -125,6 +127,7 @@ GUIDES = [
     },
     {
         "slug": "signs-its-time-to-refinance",
+        "image": ("guide-refinance", "A homeowner reviewing refinance paperwork and a calculator at his desk"),
         "title": "6 Signs It's Time to Refinance Your Mortgage",
         "description": "Six clear signs a mortgage refinance makes sense, plus how to calculate your break-even point before you apply.",
         "tldr": "It may be time to refinance if rates have dropped enough to recover closing costs before you move, your credit has improved, you want to remove mortgage insurance, switch from an ARM to a fixed rate, shorten your term, or tap home equity. Always calculate your break-even point first.",
@@ -143,6 +146,7 @@ GUIDES = [
     },
     {
         "slug": "fha-vs-conventional-loans",
+        "image": ("guide-fha-vs-conventional", "Two neighboring South Florida homes side by side at golden hour"),
         "title": "FHA vs. Conventional Loans: 7 Key Differences",
         "description": "Compare FHA and conventional mortgages across down payment, credit score, mortgage insurance, loan limits and more to see which fits you.",
         "tldr": "FHA loans allow lower credit scores and 3.5% down but carry mortgage insurance that can last the life of the loan. Conventional loans allow as little as 3% down for qualified buyers, reward higher credit scores, and let you remove PMI once you reach 20% equity. Buyers with strong credit usually save with conventional.",
@@ -162,6 +166,7 @@ GUIDES = [
     },
     {
         "slug": "mortgage-documents-checklist",
+        "image": ("guide-documents", "Mortgage application documents, folders and a house key arranged on a table"),
         "title": "Mortgage Document Checklist: 9 Things You'll Need",
         "description": "A checklist of the 9 documents most lenders need for a mortgage application, plus extra items for self-employed and gift-fund borrowers.",
         "tldr": "Most mortgage applications require a photo ID, 30 days of pay stubs, two years of W-2s or tax returns, two months of bank statements, retirement or investment statements, debt information, rental history, gift letters if applicable, and a signed purchase contract once you have one.",
@@ -183,6 +188,7 @@ GUIDES = [
     },
     {
         "slug": "va-loan-benefits",
+        "image": ("guide-va-loan", "A Navy veteran and his family on the steps of their new Florida home"),
         "title": "8 VA Loan Benefits Every Veteran Should Know",
         "description": "Eight VA home loan benefits, including no down payment and no monthly mortgage insurance, and who is eligible.",
         "tldr": "VA loan benefits include no down payment for eligible borrowers with full entitlement, no monthly mortgage insurance, competitive rates, flexible credit guidelines, limits on certain closing costs, a reusable benefit, assumability, and a funding fee waiver for many veterans with service-connected disabilities.",

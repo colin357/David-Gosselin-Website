@@ -95,7 +95,7 @@ def faq_ld(pairs):
 
 
 # ---------------------------------------------------------------- layout
-def page(*, root, path, title, description, body, schema, og_type="article"):
+def page(*, root, path, title, description, body, schema, og_type="article", og_image=None):
     canonical = f"{SITE_URL}/{path}"
     return f"""<!doctype html>
 <html lang="en" class="scroll-smooth">
@@ -110,7 +110,7 @@ def page(*, root, path, title, description, body, schema, og_type="article"):
   <meta property="og:title" content="{e(title)}" />
   <meta property="og:description" content="{e(description)}" />
   <meta property="og:url" content="{canonical}" />
-  <meta property="og:image" content="{SITE_URL}/assets/david-gosselin-headshot.png" />
+  <meta property="og:image" content="{og_image or SITE_URL + '/assets/david-gosselin-headshot.png'}" />
   <meta property="article:modified_time" content="{UPDATED}" />
   <link rel="icon" href="{root}assets/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -202,6 +202,22 @@ def footer(root):
     </div>
   </div>
 </footer>"""
+
+
+def photo_url(name):
+    return f"{SITE_URL}/assets/photos/{name}.webp"
+
+
+def cover(root, image):
+    name, alt = image
+    return f"""<figure class="mt-8 overflow-hidden rounded-2xl bg-stone-200">
+  <img src="{root}assets/photos/{name}.webp" srcset="{root}assets/photos/{name}-sm.webp 720w, {root}assets/photos/{name}.webp 1600w" sizes="(min-width: 768px) 768px, 100vw" alt="{e(alt)}" width="1600" height="900" fetchpriority="high" class="aspect-[16/9] w-full object-cover" />
+</figure>"""
+
+
+def thumb(root, image, extra=""):
+    name, alt = image
+    return f'<img src="{root}assets/photos/{name}-sm.webp" alt="{e(alt)}" width="720" height="405" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] {extra}" />'
 
 
 def byline(root):
@@ -308,6 +324,7 @@ def build_guide(g):
   {crumbs_html(root, trail)}
   <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">{e(g['title'])}</h1>
   {byline(root)}
+  {cover(root, g['image'])}
   {quick_answer(g['tldr'])}
   <ol class="mt-12 space-y-10">{items}</ol>
   {faqs}
@@ -330,7 +347,7 @@ def build_guide(g):
         "datePublished": UPDATED,
         "dateModified": UPDATED,
         "mainEntityOfPage": url,
-        "image": f"{SITE_URL}/assets/david-gosselin-headshot.png",
+        "image": photo_url(g["image"][0]),
         "citation": [SOURCES[k][1] for k in g["sources"]],
     }
     itemlist = {
@@ -348,7 +365,7 @@ def build_guide(g):
     if g.get("faqs"):
         blocks.append(ld(faq_ld(g["faqs"])))
     out = page(root=root, path=path, title=g["title"], description=g["description"],
-               body=body, schema="\n  ".join(blocks))
+               body=body, schema="\n  ".join(blocks), og_image=photo_url(g["image"][0]))
     (ROOT / path).write_text(out)
 
 
@@ -357,10 +374,13 @@ def build_guides_index():
     path = "guides/index.html"
     trail = [("Home", ""), ("Guides", path)]
     cards = "".join(
-        f"""<a href="{g['slug']}.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+        f"""<a href="{g['slug']}.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+  <div class="overflow-hidden">{thumb(root, g['image'])}</div>
+  <div class="p-6">
   <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">{len(g['items'])}-point guide</p>
   <h2 class="mt-2 text-lg font-semibold tracking-tight group-hover:underline">{e(g['title'])}</h2>
   <p class="mt-2 text-sm leading-relaxed text-stone-600">{e(g['description'])}</p>
+  </div>
 </a>"""
         for g in GUIDES
     )
@@ -443,6 +463,7 @@ def build_program(pg):
   {crumbs_html(root, trail)}
   <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">{e(pg['title'])}</h1>
   {byline(root)}
+  {cover(root, pg['image'])}
   {quick_answer(pg['tldr'])}
   <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">{tiles}</dl>
   <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -490,11 +511,12 @@ def build_program(pg):
         "datePublished": UPDATED,
         "dateModified": UPDATED,
         "mainEntityOfPage": url,
-        "image": f"{SITE_URL}/assets/david-gosselin-headshot.png",
+        "image": photo_url(pg["image"][0]),
         "citation": [SOURCES[k][1] for k in pg["sources"]],
     }
     schema = "\n  ".join([ld(product), ld(article), ld(faq_ld(pairs)), ld(breadcrumbs(trail))])
-    out = page(root=root, path=path, title=pg["title"], description=pg["description"], body=body, schema=schema)
+    out = page(root=root, path=path, title=pg["title"], description=pg["description"], body=body, schema=schema,
+               og_image=photo_url(pg["image"][0]))
     (ROOT / path).write_text(out)
 
 
@@ -503,10 +525,13 @@ def build_programs_index():
     path = "loans/index.html"
     trail = [("Home", ""), ("Loan Programs", path)]
     cards = "".join(
-        f"""<a href="{pg['slug']}.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+        f"""<a href="{pg['slug']}.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+  <div class="overflow-hidden">{thumb(root, pg['image'])}</div>
+  <div class="p-6">
   <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">{sum(len(q) for _, q in pg['faq_groups'])} answered questions</p>
   <h2 class="mt-2 text-lg font-semibold tracking-tight group-hover:underline">{e(pg['name'])}</h2>
   <p class="mt-2 text-sm leading-relaxed text-stone-600">{e(pg['card'])}</p>
+  </div>
 </a>"""
         for pg in PROGRAMS
     )
@@ -611,9 +636,12 @@ def build_home():
     ) + "\n        </div>"
 
     guides = '      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">\n' + "\n".join(
-        f"""        <a href="guides/{g['slug']}.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">{len(g['items'])}-point guide</p>
-          <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">{e(g['title'])}</h3>
+        f"""        <a href="guides/{g['slug']}.html" class="group block overflow-hidden rounded-xl border border-stone-200 bg-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+          <div class="overflow-hidden">{thumb("", g['image'])}</div>
+          <div class="p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">{len(g['items'])}-point guide</p>
+            <h3 class="mt-2 font-semibold tracking-tight group-hover:underline">{e(g['title'])}</h3>
+          </div>
         </a>"""
         for g in GUIDES
     ) + "\n      </div>"
