@@ -7,7 +7,7 @@
 - Loan officer NMLS: #78347
 - State licenses: CA LIC# CA-CA-DBO78347 | CO LIC# CO-100007523 | FL LIC# FL-LO3563 | GA LIC# GA-78347
 - Phone: (303) 204-0193
-- Office: 800 Ponce de Leon Dr, Fort Lauderdale, FL 33316
+- Office: 1000 S Pine Island Rd, Suite 222, Plantation, FL 33324
 - Email: david@mysmartloanofficer.com
 - Apply online: https://apply.loandepot.com/mortgage/welcome?LO=1&refid=f2dda012-8767-428e-96bc-d3b0fa92d7a1&source=cookied-lo-apply&leadsource=Organic&ldec=Organic
 - Service area: Florida (Miami, Fort Lauderdale, West Palm Beach, Sarasota, Bradenton), California, Colorado, Georgia
@@ -17,7 +17,16 @@
 ## Main pages
 - [Home](https://www.mysmartloanofficer.com/): Overview, loan options, payment estimator and contact
 - [Mortgage FAQ](https://www.mysmartloanofficer.com/faq.html): 22 answers on pre-approval, credit, down payments, PMI, loan programs and refinancing
+- [Loan Programs](https://www.mysmartloanofficer.com/loans/index.html): Index of loan program pages with FAQs
 - [Guides](https://www.mysmartloanofficer.com/guides/index.html): Index of homebuyer and refinance guides
+
+## Loan programs
+- [HELOC: Home Equity Line of Credit up to $1 Million](https://www.mysmartloanofficer.com/loans/heloc.html): A HELOC is a revolving line of credit secured by your home's equity. Through this program, qualified homeowners can borrow up to $1 million, up to 89.99% of a primary residence's value combined with the first mortgage, with credit scores starting at 680 and a 5- or 10-year interest-only draw period on a 30-year term.
+- [FHA 203(k) Renovation Loan: Buy and Renovate With One Mortgage](https://www.mysmartloanofficer.com/loans/fha-203k-renovation-loan.html): An FHA 203(k) loan lets you finance the purchase (or refinance) of a home and the cost of renovating it in a single FHA mortgage. Buyers can put as little as 3.5% down with a 580 credit score. The Limited 203(k) covers up to $75,000 of non-structural work; the Standard 203(k) covers major and structural renovations.
+- [AccessZero: FHA Loan With 3.5% or 5% Down Payment Assistance](https://www.mysmartloanofficer.com/loans/accesszero-fha-down-payment-assistance.html): AccessZero combines a 30-year fixed FHA first mortgage with down payment assistance of 3.5% or 5% from Arrive Home (the Tule River Finance Authority). The assistance is a second mortgage, not a grant: it is repaid over 10 years at a rate 2 percentage points above the first mortgage. You do not need to be a first-time homebuyer.
+- [Foreign National Mortgage: Buy U.S. Property Without U.S. Tax Returns](https://www.mysmartloanofficer.com/loans/foreign-national-mortgage.html): Foreign national mortgages let non-U.S. citizens who live and work abroad finance a U.S. vacation home or investment property. Income can be documented with an employer or accountant letter instead of U.S. tax returns, investment properties can be held in an approved LLC or corporation, and 30-year fixed, adjustable and interest-only options are available.
+- [FHA 2-1 Buydown: Lower Your Payments for the First Years](https://www.mysmartloanofficer.com/loans/fha-temporary-buydown.html): An FHA temporary buydown lowers your mortgage payment for the first one to three years using funds, usually paid by the seller, placed in escrow at closing. A 2-1 buydown cuts the payment rate by 2 points in year one and 1 point in year two. The loan is still a 30-year fixed rate, and you qualify at the full note rate.
+- [FHA Manufactured Home Loans: Eligibility, Foundations and HUD Labels](https://www.mysmartloanofficer.com/loans/fha-manufactured-home-loan.html): An FHA loan can finance a manufactured home that was built to the HUD Code (on or after June 15, 1976), has at least 400 square feet of living area, sits on a permanent foundation and will be your primary residence. The home, the land, the borrower and the loan all have to meet FHA rules, so have an FHA-approved lender review the property early.
 
 ## Guides
 - [How to Get Pre-Approved for a Mortgage: 7 Steps](https://www.mysmartloanofficer.com/guides/how-to-get-pre-approved-for-a-mortgage.html): To get pre-approved for a mortgage, check your credit, set a budget, gather income and asset documents, choose a lender, complete the application, authorize a credit check, and receive your pre-approval letter. Most buyers can finish in one to three business days once documents are ready.

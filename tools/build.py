@@ -18,17 +18,20 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from content import FAQ_GROUPS, GUIDES, SOURCES  # noqa: E402
+from programs import PROGRAMS, PROGRAM_SOURCES  # noqa: E402
+
+SOURCES = {**SOURCES, **PROGRAM_SOURCES}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # ---- Site config: update SITE_URL to the real domain before launch ----
 SITE_URL = "https://www.mysmartloanofficer.com"
-UPDATED = "2026-11-30"
-UPDATED_HUMAN = "November 30, 2026"
+UPDATED = "2026-12-04"
+UPDATED_HUMAN = "December 4, 2026"
 AUTHOR = "David Gosselin"
 BRAND = "My Smart Loan Officer"
 PHONE = "(303) 204-0193"
-ADDRESS = "800 Ponce de Leon Dr, Fort Lauderdale, FL 33316"
+ADDRESS = "1000 S Pine Island Rd, Suite 222, Plantation, FL 33324"
 LICENSES = "CA LIC# CA-CA-DBO78347 | CO LIC# CO-100007523 | FL LIC# FL-LO3563 | GA LIC# GA-78347"
 PHONE_TEL = "+13032040193"
 APPLY_URL = "https://apply.loandepot.com/mortgage/welcome?LO=1&refid=f2dda012-8767-428e-96bc-d3b0fa92d7a1&source=cookied-lo-apply&leadsource=Organic&ldec=Organic"
@@ -146,7 +149,7 @@ def nav(root):
       </span>
     </a>
     <div class="hidden items-center gap-8 text-sm text-stone-300 md:flex">
-      <a href="{root}index.html#loans" class="transition-colors duration-150 hover:text-white">Loan Options</a>
+      <a href="{root}loans/index.html" class="transition-colors duration-150 hover:text-white">Loan Programs</a>
       <a href="{root}guides/index.html" class="transition-colors duration-150 hover:text-white">Guides</a>
       <a href="{root}faq.html" class="transition-colors duration-150 hover:text-white">FAQ</a>
       <a href="{root}index.html#calculator" class="transition-colors duration-150 hover:text-white">Calculator</a>
@@ -182,6 +185,7 @@ def footer(root):
       </div>
       <nav class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer">
         <a href="{root}index.html" class="hover:text-white">Home</a>
+        <a href="{root}loans/index.html" class="hover:text-white">Loan Programs</a>
         <a href="{root}faq.html" class="hover:text-white">Mortgage FAQ</a>
         <a href="{root}guides/index.html" class="hover:text-white">Homebuyer Guides</a>
         <a href="{root}index.html#calculator" class="hover:text-white">Payment Calculator</a>
@@ -380,8 +384,155 @@ def build_guides_index():
     (ROOT / path).write_text(out)
 
 
+# ---------------------------------------------------------------- loan programs
+PROGRAM_BY_SLUG = {p["slug"]: p for p in PROGRAMS}
+
+
+def table_html(t):
+    head = "".join(f'<th scope="col" class="px-4 py-3 text-left font-semibold">{e(h)}</th>' for h in t["head"])
+    rows = "".join(
+        "<tr class=\"border-t border-stone-200\">" + "".join(
+            (f'<th scope="row" class="px-4 py-3 text-left font-medium text-stone-900">{e(c)}</th>' if i == 0
+             else f'<td class="px-4 py-3 text-stone-600">{e(c)}</td>')
+            for i, c in enumerate(r)) + "</tr>"
+        for r in t["rows"]
+    )
+    note = f'<p class="mt-2 text-xs leading-relaxed text-stone-500">{e(t["note"])}</p>' if t.get("note") else ""
+    return f"""<figure class="mt-8">
+  <figcaption class="font-semibold">{e(t['title'])}</figcaption>
+  <div class="mt-3 overflow-x-auto rounded-xl border border-stone-200 bg-white">
+    <table class="w-full min-w-[28rem] text-sm"><thead class="bg-stone-100 text-stone-700"><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
+  </div>
+  {note}
+</figure>"""
+
+
+def build_program(pg):
+    root = "../"
+    path = f"loans/{pg['slug']}.html"
+    trail = [("Home", ""), ("Loan Programs", "loans/index.html"), (pg["name"], path)]
+    tiles = "".join(
+        f'<div class="rounded-xl bg-white p-4 ring-1 ring-stone-200"><dt class="text-xs leading-snug text-stone-500">{e(l)}</dt><dd class="mt-1 text-xl font-bold tracking-tight">{e(v)}</dd></div>'
+        for v, l in pg["highlights"]
+    )
+    tables = "".join(table_html(t) for t in pg["tables"])
+    pairs = [qa for _, qs in pg["faq_groups"] for qa in qs]
+    toc = "".join(
+        f'<a href="#{slug(g)}" class="rounded-full border border-stone-200 bg-white px-3 py-1 text-sm hover:bg-stone-50">{e(g)}</a>'
+        for g, _ in pg["faq_groups"]
+    )
+    groups = "".join(
+        f'<section id="{slug(g)}" class="mt-10 scroll-mt-24"><h3 class="text-xl font-semibold tracking-tight">{e(g)}</h3><div class="mt-4 space-y-3">'
+        + "".join(
+            f"""<details class="group rounded-xl border border-stone-200 bg-white p-5 open:shadow-sm" open>
+  <summary class="flex cursor-pointer list-none items-start justify-between gap-4">
+    <h4 class="font-semibold">{e(q)}</h4>
+    <span class="mt-1 text-stone-400 transition-transform duration-200 group-open:rotate-45">+</span>
+  </summary>
+  <p class="mt-3 leading-relaxed text-stone-600">{e(a)}</p>
+</details>"""
+            for q, a in qs)
+        + "</div></section>"
+        for g, qs in pg["faq_groups"]
+    )
+    related = "".join(
+        f'<li><a href="{r}.html" class="font-medium underline decoration-lime decoration-2 underline-offset-4 hover:text-stone-600">{e(PROGRAM_BY_SLUG[r]["name"])}</a></li>'
+        for r in pg["related"]
+    )
+    body = f"""<article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+  {crumbs_html(root, trail)}
+  <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">{e(pg['title'])}</h1>
+  {byline(root)}
+  {quick_answer(pg['tldr'])}
+  <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">{tiles}</dl>
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+    <a href="{e(APPLY_URL)}" target="_blank" rel="noopener" class="rounded-md bg-ink px-5 py-3 text-center font-semibold text-white transition-colors duration-150 hover:bg-ink-soft">Apply Now</a>
+    <a href="tel:{PHONE_TEL}" class="rounded-md border border-stone-300 px-5 py-3 text-center font-semibold transition-colors duration-150 hover:bg-white">Call David: {PHONE}</a>
+  </div>
+  <section class="mt-14">
+    <h2 class="text-2xl font-bold tracking-tight">{e(pg['name'])} guidelines at a glance</h2>
+    {tables}
+  </section>
+  <section class="mt-14" id="faq">
+    <h2 class="text-2xl font-bold tracking-tight">{e(pg['name'])} FAQ</h2>
+    <div class="mt-6 flex flex-wrap gap-2">{toc}</div>
+    {groups}
+  </section>
+  <p class="mt-10 rounded-xl bg-stone-100 p-4 text-xs leading-relaxed text-stone-500">Guidelines summarized from current program requirements as of {UPDATED_HUMAN}. Examples are illustrative, not rate quotes or offers to lend. All loans are subject to credit approval, property eligibility and underwriting, and programs change without notice. Ask David to confirm what applies to you.</p>
+  {sources_html(pg['sources'])}
+  <section class="mt-12 rounded-xl bg-white p-6 ring-1 ring-stone-200">
+    <h2 class="font-semibold">Related loan programs</h2>
+    <ul class="mt-3 space-y-2 text-sm">{related}</ul>
+    <p class="mt-4 text-sm"><a href="index.html" class="font-medium underline decoration-lime decoration-2 underline-offset-4">See all loan programs</a> · <a href="{root}faq.html" class="font-medium underline decoration-lime decoration-2 underline-offset-4">General mortgage FAQ</a></p>
+  </section>
+</article>"""
+    url = f"{SITE_URL}/{path}"
+    product = {
+        "@context": "https://schema.org",
+        "@type": "LoanOrCredit",
+        "@id": f"{url}#program",
+        "name": pg["name"],
+        "description": pg["tldr"],
+        "url": url,
+        "provider": {"@id": f"{SITE_URL}/#service"},
+        "broker": {"@id": f"{SITE_URL}/#david"},
+        "areaServed": [{"@type": "State", "name": n} for n in ["Florida", "California", "Colorado", "Georgia"]],
+    }
+    article = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": pg["title"],
+        "description": pg["description"],
+        "abstract": pg["tldr"],
+        "about": {"@id": f"{url}#program"},
+        "author": PERSON,
+        "publisher": PUBLISHER,
+        "datePublished": UPDATED,
+        "dateModified": UPDATED,
+        "mainEntityOfPage": url,
+        "image": f"{SITE_URL}/assets/david-gosselin-headshot.png",
+        "citation": [SOURCES[k][1] for k in pg["sources"]],
+    }
+    schema = "\n  ".join([ld(product), ld(article), ld(faq_ld(pairs)), ld(breadcrumbs(trail))])
+    out = page(root=root, path=path, title=pg["title"], description=pg["description"], body=body, schema=schema)
+    (ROOT / path).write_text(out)
+
+
+def build_programs_index():
+    root = "../"
+    path = "loans/index.html"
+    trail = [("Home", ""), ("Loan Programs", path)]
+    cards = "".join(
+        f"""<a href="{pg['slug']}.html" class="group block rounded-xl border border-stone-200 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+  <p class="text-xs font-semibold uppercase tracking-wider text-lime-700">{sum(len(q) for _, q in pg['faq_groups'])} answered questions</p>
+  <h2 class="mt-2 text-lg font-semibold tracking-tight group-hover:underline">{e(pg['name'])}</h2>
+  <p class="mt-2 text-sm leading-relaxed text-stone-600">{e(pg['card'])}</p>
+</a>"""
+        for pg in PROGRAMS
+    )
+    body = f"""<section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  {crumbs_html(root, trail)}
+  <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">Loan Programs</h1>
+  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">Specialty mortgage programs explained by loan officer David Gosselin: who qualifies, how much you can borrow, and the questions borrowers ask most.</p>
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{cards}</div>
+</section>"""
+    coll = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Loan Programs",
+        "url": f"{SITE_URL}/{path}",
+        "author": PERSON,
+        "hasPart": [{"@type": "WebPage", "name": pg["title"], "url": f"{SITE_URL}/loans/{pg['slug']}.html"} for pg in PROGRAMS],
+    }
+    out = page(root=root, path=path, title="Loan Programs: HELOC, FHA 203(k), Buydowns, Foreign National and More",
+               description="Loan program guides with FAQs: HELOCs up to $1 million, FHA 203(k) renovation loans, FHA buydowns, AccessZero down payment assistance, foreign national mortgages and FHA manufactured home loans.",
+               body=body, schema="\n  ".join([ld(coll), ld(breadcrumbs(trail))]), og_type="website")
+    (ROOT / path).write_text(out)
+
+
 def build_meta_files():
-    urls = ["", "faq.html", "guides/index.html"] + [f"guides/{g['slug']}.html" for g in GUIDES]
+    urls = (["", "faq.html", "loans/index.html"] + [f"loans/{p['slug']}.html" for p in PROGRAMS]
+            + ["guides/index.html"] + [f"guides/{g['slug']}.html" for g in GUIDES])
     sm = "\n".join(f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n'
@@ -417,7 +568,11 @@ def build_meta_files():
         "## Main pages",
         f"- [Home]({SITE_URL}/): Overview, loan options, payment estimator and contact",
         f"- [Mortgage FAQ]({SITE_URL}/faq.html): {sum(len(p) for _, p in FAQ_GROUPS)} answers on pre-approval, credit, down payments, PMI, loan programs and refinancing",
+        f"- [Loan Programs]({SITE_URL}/loans/index.html): Index of loan program pages with FAQs",
         f"- [Guides]({SITE_URL}/guides/index.html): Index of homebuyer and refinance guides",
+        "",
+        "## Loan programs",
+    ] + [f"- [{p['title']}]({SITE_URL}/loans/{p['slug']}.html): {p['tldr']}" for p in PROGRAMS] + [
         "",
         "## Guides",
     ] + [f"- [{g['title']}]({SITE_URL}/guides/{g['slug']}.html): {g['tldr']}" for g in GUIDES]
@@ -476,19 +631,22 @@ def build_home():
         "parentOrganization": {"@type": "Organization", "name": "loanDepot", "url": "https://www.loandepot.com"},
         "email": "david@mysmartloanofficer.com",
         "telephone": "+1-303-204-0193",
-        "address": {"@type": "PostalAddress", "streetAddress": "800 Ponce de Leon Dr", "addressLocality": "Fort Lauderdale",
-                    "addressRegion": "FL", "postalCode": "33316", "addressCountry": "US"},
+        "address": {"@type": "PostalAddress", "streetAddress": "1000 S Pine Island Rd, Suite 222", "addressLocality": "Plantation",
+                    "addressRegion": "FL", "postalCode": "33324", "addressCountry": "US"},
         "potentialAction": {"@type": "ApplyAction", "name": "Apply for a mortgage", "target": APPLY_URL},
         "areaServed": [{"@type": "State", "name": n} for n in ["Florida", "California", "Colorado", "Georgia"]] + [{"@type": "City", "name": f"{c}, FL"} for c in AREAS[1:]],
         "knowsAbout": ["Mortgage pre-approval", "Home purchase loans", "Refinancing", "Cash-out refinance",
                         "FHA loans", "FHA 203(k) renovation loans", "VA loans", "USDA loans",
-                        "Jumbo loans", "First-time homebuyer programs"],
+                        "Jumbo loans", "First-time homebuyer programs", "Home equity lines of credit (HELOC)",
+                        "FHA temporary rate buydowns", "Down payment assistance", "Foreign national mortgages",
+                        "FHA manufactured home loans"],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Loan options",
             "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "LoanOrCredit", "name": n}}
-                for n in ["Home Purchase Loan", "Refinance", "Cash-Out Refinance", "FHA Loan", "FHA 203(k) Loan", "VA Loan", "USDA Loan", "Jumbo Loan"]
+                for n in ["Home Purchase Loan", "Refinance", "Cash-Out Refinance", "FHA Loan", "FHA 203(k) Loan", "VA Loan", "USDA Loan", "Jumbo Loan",
+                          "HELOC", "FHA Temporary Buydown", "AccessZero Down Payment Assistance", "Foreign National Mortgage", "FHA Manufactured Home Loan"]
             ],
         },
     }
@@ -512,6 +670,10 @@ if __name__ == "__main__":
     for g in GUIDES:
         build_guide(g)
     build_guides_index()
+    (ROOT / "loans").mkdir(exist_ok=True)
+    for pg in PROGRAMS:
+        build_program(pg)
+    build_programs_index()
     build_meta_files()
     build_home()
-    print(f"Updated index.html; built faq.html, {len(GUIDES)} guides, guides/index.html, sitemap.xml, robots.txt, llms.txt")
+    print(f"Updated index.html; built faq.html, {len(PROGRAMS)} loan programs, {len(GUIDES)} guides, guides/index.html, sitemap.xml, robots.txt, llms.txt")
