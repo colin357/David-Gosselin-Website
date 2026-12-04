@@ -218,12 +218,26 @@ GUIDES = [
 # count = None shows "Google reviews" instead of a number.
 GOOGLE_REVIEWS = {
     "rating": "5.0",
-    "count": None,
+    "count": 107,
     "review_url": "https://g.page/r/Cc89qCmnGuPZEBM/review",
     "profile_url": "https://www.google.com/maps?cid=15700422031204433359",
 }
 
 # Real reviews only, copied word for word from Google (light trimming with
 # "..." is fine). The homepage reviews section is hidden while this is empty.
-# Format: {"name": "Maria G.", "stars": 5, "date": "March 2026", "text": "..."}
-REVIEWS = []
+# Format: {"name": "Maria G.", "stars": 5, "text": "..."} (date optional).
+# Names are shown as first name + last initial.
+REVIEWS = [
+    {"name": "Katie G.", "stars": 5,
+     "text": "David was absolutely amazing to work with! I honestly had never heard of anyone going from finding a home to closing in just TWO weeks, but David somehow made it happen. ... He was knowledgeable, responsive, patient, & genuinely invested in helping us get into our new home."},
+    {"name": "Sean M.", "stars": 5,
+     "text": "We had previously reached out to several other brokers who couldn't get us pre-approved and we were stressed and tired of the process. One phone call with David and he alleviated all of that. ... Great guy, excellent at what he does. I'd never work with anyone else."},
+    {"name": "Garrett S.", "stars": 5,
+     "text": "David treated our mortgage like his top priority. He was always available to answer any questions we had, guide us through the process, and most importantly - he got us a competitive rate lower than a lot of the big banks! We would definitely work with him again in the future!"},
+    {"name": "Eric P.", "stars": 5,
+     "text": "It was an amazing experience to work with David & his team. Diligent, personable, efficient & smooth. He helped win the deal in a multi bid offer by contacting the Seller to assure him the Buyer was qualified to close & he closed it fast."},
+    {"name": "Erin S.", "stars": 5,
+     "text": "David Gosselin was the obvious choice after I spent days taking calls and chatting with several different lenders. He is professional, and very knowledgeable about everything home purchase related. He took the time to explain in depth all my options and found me the best loan type and rate possible."},
+    {"name": "Preston B.", "stars": 5,
+     "text": "David did an incredible job for my wife and I. He was on top of everything, emails, texts, and phone calls. He was very personable as well and didn't make it seem like it just was a business transaction. If I buy another home I'll be giving him a call!"},
+]

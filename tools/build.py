@@ -194,7 +194,7 @@ def reviews_section():
         f"""        <figure class="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-stone-200">
           {stars(r.get("stars", 5))}
           <blockquote class="mt-4 flex-1 leading-relaxed text-stone-700">&ldquo;{e(r["text"])}&rdquo;</blockquote>
-          <figcaption class="mt-5 flex items-center justify-between text-sm"><span class="font-semibold">{e(r["name"])}</span><span class="text-stone-400">{e(r.get("date", ""))}</span></figcaption>
+          <figcaption class="mt-5 flex items-center justify-between text-sm"><span class="font-semibold">{e(r["name"])}</span>{('<span class="text-stone-400">' + e(r["date"]) + '</span>') if r.get("date") else '<span class="flex items-center gap-1.5 text-xs text-stone-400">' + GOOGLE_G.replace('h-9 w-9', 'h-4 w-4') + 'Google review</span>'}</figcaption>
         </figure>"""
         for r in REVIEWS[:6]
     )
