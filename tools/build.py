@@ -91,8 +91,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # ---- Site config: update SITE_URL to the real domain before launch ----
 SITE_URL = "https://www.mysmartloanofficer.com"
-UPDATED = "2026-12-04"
-UPDATED_HUMAN = "December 4, 2026"
+UPDATED = "2026-12-29"
+UPDATED_HUMAN = "December 29, 2026"
 AUTHOR = "David Gosselin"
 BRAND = "My Smart Loan Officer"
 PHONE = "(303) 204-0193"

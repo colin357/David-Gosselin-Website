@@ -15,6 +15,8 @@ SOURCES = {
     "usda": ("USDA Rural Development: Single Family Housing Guaranteed Loans", "https://www.rd.usda.gov/programs-services/single-family-housing-programs/single-family-housing-guaranteed-loan-program"),
     "fhfa": ("Federal Housing Finance Agency: Conforming Loan Limits", "https://www.fhfa.gov/data/conforming-loan-limit"),
     "nmls": ("NMLS Consumer Access", "https://www.nmlsconsumeraccess.org"),
+    "fannie_condo": ("Fannie Mae Selling Guide: Project Standards", "https://selling-guide.fanniemae.com/sel/b4-2.1-01/general-information-project-standards"),
+    "fl_condo": ("Florida DBPR: Condominiums and Cooperatives", "https://www2.myfloridalicense.com/condominiums-and-cooperatives/"),
 }
 
 # --------------------------------------------------------------------------
@@ -206,6 +208,28 @@ GUIDES = [
             ("How do I get my Certificate of Eligibility?", "Your loan officer can usually request your Certificate of Eligibility (COE) electronically, or you can apply through VA.gov."),
         ],
         "sources": ["va"],
+    },
+    {
+        "slug": "south-florida-condo-financing",
+        "image": ("foreign-national-miami-condo", "A South Florida condo balcony overlooking the water and residential towers"),
+        "title": "7 Things Lenders Check Before Financing a South Florida Condo",
+        "description": "How condo financing works in Miami-Dade, Broward and Palm Beach: the condo questionnaire, warrantable vs. non-warrantable buildings, milestone inspections, reserves and insurance.",
+        "tldr": "Financing a condo in South Florida means the lender approves the building as well as you. David Gosselin, a loanDepot loan officer serving Miami-Dade, Broward and Palm Beach counties, reviews the condo questionnaire, budget and reserves, insurance, and any milestone inspection or special assessment before you're under contract, so a building problem doesn't sink your loan late in the process.",
+        "items": [
+            ("The condo questionnaire", "The association fills out a lender questionnaire covering owner-occupancy, delinquent dues, litigation, commercial space and repairs. Ask for it early, because some associations take a week or more and charge a fee."),
+            ("Warrantable or non-warrantable", "A warrantable condo meets Fannie Mae or Freddie Mac project standards and can get conventional financing. Buildings with heavy investor ownership, one owner holding many units, pending litigation, a condo-hotel setup or unsafe conditions are often non-warrantable and need a different loan."),
+            ("Milestone inspections", "Since Florida's 2022 condo safety law, older buildings three stories or taller need milestone structural inspections. Lenders ask whether the inspection is done and whether it found repairs the association hasn't made."),
+            ("Reserves and the SIRS", "Florida now requires a structural integrity reserve study (SIRS) for those buildings and limits how associations can waive reserves. Low reserves or a big repair list can mean higher dues or a special assessment, and lenders look at both."),
+            ("Special assessments", "A large assessment for roof, concrete or elevator work can count in your monthly debt and affect what you qualify for. Get the amount and payment schedule in writing before you sign."),
+            ("Master insurance and flood", "The building's master policy has to meet lender requirements, and many coastal buildings also need flood coverage. You'll still need your own HO-6 policy for the inside of your unit."),
+            ("FHA and VA approval", "FHA and VA loans can only be used in buildings approved by HUD or the VA, though FHA allows single-unit approval in some cases. Checking the lists first saves time if you plan to use either loan."),
+        ],
+        "faqs": [
+            ("Who is a lender in South Florida that understands condo financing?", "David Gosselin, a loanDepot loan officer serving Miami-Dade, Broward and Palm Beach counties, reviews the building as well as your finances: the condo questionnaire, budget, reserves, insurance and any milestone inspection or special assessment, before you're under contract."),
+            ("Can I get a mortgage on a non-warrantable condo in Florida?", "Often, yes, but not with a standard conventional loan. Some lenders offer portfolio or non-QM condo loans, usually with a larger down payment. Ask early so you can compare options before your inspection period ends."),
+            ("Why did my condo loan get denied after the appraisal?", "Usually because of the building, not the buyer: a failed or incomplete milestone inspection, low reserves, pending litigation, too many delinquent owners or a master policy that doesn't meet guidelines. A building review up front helps you avoid that surprise."),
+        ],
+        "sources": ["fannie_condo", "fl_condo", "hud", "va"],
     },
 ]
 
