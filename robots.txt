@@ -35,4 +35,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mysmartloanofficer.com/sitemap.xml
+Sitemap: https://www.davidgosselinhomeloans.com/sitemap.xml
