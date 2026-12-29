@@ -90,7 +90,7 @@ SOURCES = {**SOURCES, **PROGRAM_SOURCES, **CORE_SOURCES}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # ---- Site config: update SITE_URL to the real domain before launch ----
-SITE_URL = "https://www.mysmartloanofficer.com"
+SITE_URL = "https://www.davidgosselinhomeloans.com"
 UPDATED = "2026-12-29"
 UPDATED_HUMAN = "December 29, 2026"
 AUTHOR = "David Gosselin"
